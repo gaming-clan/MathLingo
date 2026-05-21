@@ -7,6 +7,7 @@ import 'package:math_lingo/models/geometry_shape.dart';
 
 void main() {
   const generator = GeometryQuestionGenerator();
+  const schoolPi = 3.14;
 
   double roundToOneDecimal(double value) {
     return double.parse(value.toStringAsFixed(1));
@@ -36,8 +37,8 @@ void main() {
       case GeometryShape.circle:
         return roundToOneDecimal(
           calculationType == GeometryCalculationType.perimeter
-              ? 2 * pi * width
-              : pi * width * width,
+              ? 2 * schoolPi * width
+              : schoolPi * width * width,
         );
       case GeometryShape.parallelogram:
         return roundToOneDecimal((width * height).toDouble());
@@ -58,6 +59,15 @@ void main() {
     }
   });
 
+  test('generateOptions garanton 4 opsione edhe per pergjigje te vogla', () {
+    final options = generator.generateOptions(0.2, Random(7));
+
+    expect(options.length, 4);
+    expect(options.toSet().length, 4);
+    expect(options, contains(0.2));
+    expect(options.every((o) => o > 0), isTrue);
+  });
+
   test('formula e pergjigjes eshte korrekte per cdo forme', () {
     for (var i = 0; i < 120; i++) {
       final q = generator.generate(Random(i + 11));
@@ -76,27 +86,23 @@ void main() {
     }
   });
 
-  test('trekendeshi gjenerohet me brinje valide sipas pabarazise', () {
+  test('trekendeshi jep baze dhe lartesi ne measurement', () {
     for (var i = 0; i < 250; i++) {
       final q = generator.generate(Random(i + 101));
       if (q.shape != GeometryShape.triangle) continue;
+
+      expect(q.measurement.contains('bazë'), isTrue);
+      expect(q.measurement.contains('lartësi'), isTrue);
+      expect(q.measurement.contains('brinjët'), isFalse);
 
       final numbers = RegExp(r'\d+')
           .allMatches(q.measurement)
           .map((m) => int.parse(m.group(0)!))
           .toList();
 
-      expect(numbers.length, 3);
-      final a = numbers[0];
-      final b = numbers[1];
-      final c = numbers[2];
-
-      expect(a, greaterThan(0));
-      expect(b, greaterThan(0));
-      expect(c, greaterThan(0));
-      expect(a + b > c, isTrue);
-      expect(a + c > b, isTrue);
-      expect(b + c > a, isTrue);
+      expect(numbers.length, 2);
+      expect(numbers[0], q.width);
+      expect(numbers[1], q.height);
     }
   });
 

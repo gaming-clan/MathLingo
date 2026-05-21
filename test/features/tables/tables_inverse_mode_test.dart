@@ -34,6 +34,9 @@ String equationText({
       return '$result ÷ ? = $selectedTable';
     }
   }
+  if (operation == Op.division) {
+    return '$num ÷ $selectedTable';
+  }
   const symbols = {
     Op.addition: '+',
     Op.subtraction: '−',
@@ -77,7 +80,14 @@ int circleValue({
 /// Pasqyron _buildVisibleEntries() për mbledhje inverse
 List<({int operand, int result})> buildAdditionInverseEntries(int tableNum) {
   return [
-    for (var n = 1; n <= tableNum; n++) (operand: n, result: tableNum - n),
+    for (var n = 1; n < tableNum; n++) (operand: n, result: tableNum - n),
+  ];
+}
+
+/// Pasqyron _buildVisibleEntries() për pjesëtim klasik (standard shkollor)
+List<({int operand, int result})> buildDivisionClassicEntries(int tableNum) {
+  return [
+    for (var m = 1; m <= 10; m++) (operand: tableNum * m, result: m),
   ];
 }
 
@@ -210,15 +220,14 @@ void main() {
       expect(e[1].result, 2); // 4-2=2
     });
 
-    test('buildAdditionInverseEntries: entries[3].answer == 0 (?+4=4)', () {
+    test('buildAdditionInverseEntries nuk perfshin rastin me rezultat 0', () {
       final e = buildAdditionInverseEntries(t);
-      expect(e[3].operand, 4);
-      expect(e[3].result, 0); // 4-4=0
+      expect(e.any((entry) => entry.result == 0), isFalse);
     });
 
-    test('buildAdditionInverseEntries gjeneron tableNum hyrje', () {
+    test('buildAdditionInverseEntries gjeneron tableNum-1 hyrje', () {
       final e = buildAdditionInverseEntries(t);
-      expect(e.length, t); // 4 hyrje (n=1,2,3,4)
+      expect(e.length, t - 1); // 3 hyrje (n=1,2,3)
     });
 
     test('badgeSymbol: +', () {
@@ -249,6 +258,26 @@ void main() {
         result: 5,
       );
       expect(txt, '8 − 3');
+    });
+
+    test('pjesëtim klasik: 20 ÷ 5 (jo 5 ÷ 4)', () {
+      final txt = equationText(
+        operation: Op.division,
+        isInverseMode: false,
+        selectedTable: 5,
+        num: 20,
+        result: 4,
+      );
+      expect(txt, '20 ÷ 5');
+    });
+
+    test('buildDivisionClassicEntries gjeneron 10 hyrje standarde', () {
+      final e = buildDivisionClassicEntries(5);
+      expect(e.length, 10);
+      expect(e.first.operand, 5);
+      expect(e.first.result, 1);
+      expect(e.last.operand, 50);
+      expect(e.last.result, 10);
     });
 
     test('badge klasik shumëzim: ×', () {

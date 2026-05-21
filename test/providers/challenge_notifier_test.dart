@@ -4,17 +4,20 @@
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:math_lingo/core/domain/difficulty_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:math_lingo/core/providers/challenge_provider.dart';
 import 'package:math_lingo/models/operation.dart';
 
 ChallengeNotifier _makeNotifier({
   Operation operation = Operation.addition,
+  DifficultyLevel difficultyLevel = DifficultyLevel.level1,
   int sessionLength = 5,
   Random? random,
 }) {
   final cfg = ChallengeConfig(
     operation: operation,
+    difficultyLevel: difficultyLevel,
     sessionLength: sessionLength,
     random: random ?? Random(42),
   );
@@ -175,6 +178,26 @@ void main() {
     });
   });
 
+  group('zbritja — respekton kufirin maxNumber sipas nivelit', () {
+    for (final level in DifficultyLevel.values) {
+      test('num1 <= maxNumber për $level', () {
+        final n = _makeNotifier(
+          operation: Operation.subtraction,
+          difficultyLevel: level,
+          sessionLength: 40,
+          random: Random(100 + level.index),
+        );
+        for (var i = 0; i < 40; i++) {
+          final q = n.state.question;
+          expect(q.num1, lessThanOrEqualTo(level.maxNumber));
+          expect(q.num2, lessThanOrEqualTo(q.num1));
+          n.checkAnswer(q.answer);
+          if (!n.state.isComplete) n.advance();
+        }
+      });
+    }
+  });
+
   group('pjesëtimi — i saktë pa mbetje', () {
     test('num1 % num2 == 0 për pjesëtim', () {
       final n = _makeNotifier(operation: Operation.division, sessionLength: 20);
@@ -189,6 +212,27 @@ void main() {
         if (!n.state.isComplete) n.advance();
       }
     });
+  });
+
+  group('pjesëtimi — respekton kufirin maxNumber sipas nivelit', () {
+    for (final level in DifficultyLevel.values) {
+      test('dividendi <= maxNumber për $level', () {
+        final n = _makeNotifier(
+          operation: Operation.division,
+          difficultyLevel: level,
+          sessionLength: 40,
+          random: Random(200 + level.index),
+        );
+
+        for (var i = 0; i < 40; i++) {
+          final q = n.state.question;
+          expect(q.num1, lessThanOrEqualTo(level.maxNumber));
+          expect(q.num1 % q.num2, 0);
+          n.checkAnswer(q.answer);
+          if (!n.state.isComplete) n.advance();
+        }
+      });
+    }
   });
 
   group('checkAnswer ignored kur isAdvancing = true', () {

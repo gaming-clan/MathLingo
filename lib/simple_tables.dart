@@ -113,7 +113,7 @@ class _OperationTablesScreenState
 
     // Mbledhja invers: ?+n=tableNum → result=tableNum-n, n në 1..tableNum
     if (isInverseMode && operation == _TableOperation.addition) {
-      for (var n = 1; n <= selectedTable; n++) {
+      for (var n = 1; n < selectedTable; n++) {
         entries.add((operand: n, result: selectedTable - n));
       }
       return entries;
@@ -135,14 +135,20 @@ class _OperationTablesScreenState
       return entries;
     }
 
+    // Pjesëtimi klasik: (tableNum*i) ÷ tableNum = i për i=1..10.
+    if (!isInverseMode && operation == _TableOperation.division) {
+      for (var multiplier = 1; multiplier <= 10; multiplier++) {
+        entries.add(
+          (operand: selectedTable * multiplier, result: multiplier),
+        );
+      }
+      return entries;
+    }
+
     for (var operand = 1; operand <= 10; operand++) {
       if (operation == _TableOperation.subtraction && selectedTable < operand) {
         continue;
       }
-      if (operation == _TableOperation.division && selectedTable % operand != 0) {
-        continue;
-      }
-
       entries.add((operand: operand, result: calculate(selectedTable, operand)));
     }
 
@@ -431,6 +437,11 @@ class _OperationTablesScreenState
           return '$result ÷ ? = $selectedTable';
         }
       }
+
+      if (operation == _TableOperation.division) {
+        return '$num ÷ $selectedTable';
+      }
+
       return '$selectedTable ${operation.symbol} $num';
     }
 
@@ -447,6 +458,9 @@ class _OperationTablesScreenState
     // Teksti i snackbar-it kur karta zbulohet (ekuacioni i plotë)
     String snackText(int num, int result) {
       if (!isInverseMode) {
+        if (operation == _TableOperation.division) {
+          return '$num ÷ $selectedTable = $result';
+        }
         return '$selectedTable ${operation.symbol} $num = $result';
       }
       return switch (operation) {

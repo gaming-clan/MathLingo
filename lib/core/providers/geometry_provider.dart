@@ -93,6 +93,8 @@ class GeometryConfig {
 // Notifier
 // ---------------------------------------------------------------------------
 class GeometryNotifier extends StateNotifier<GeometryState> {
+  static const double _answerEpsilon = 0.01;
+
   GeometryNotifier(this._config)
     : super(
         GeometryState(
@@ -130,7 +132,7 @@ class GeometryNotifier extends StateNotifier<GeometryState> {
   void checkAnswer(double answer) {
     if (state.isAdvancing) return;
 
-    final isCorrect = answer == state.question.answer;
+    final isCorrect = (answer - state.question.answer).abs() < _answerEpsilon;
 
     if (isCorrect) {
       final countAsCorrect = !state.hadWrongAttemptOnCurrent;

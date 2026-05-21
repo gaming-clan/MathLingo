@@ -7,6 +7,18 @@ void main() {
       final normalized = GamifyParser.normalize('Zgjidh sa është 12 + 5');
       expect(normalized, '12 + 5');
     });
+
+    test('heq pikëpyetjen dhe barazimin ne fund', () {
+      final normalized = GamifyParser.normalize('Llogarit: 12 + 5 = ?');
+      expect(normalized, contains('12 + 5'));
+      expect(normalized.contains('?'), isFalse);
+      expect(normalized.contains('='), isFalse);
+    });
+
+    test('pastron kllapat rreth numrave', () {
+      final normalized = GamifyParser.normalize('(12) + (-5)');
+      expect(normalized, '12 + -5');
+    });
   });
 
   group('GamifyParser.parse', () {
@@ -32,6 +44,22 @@ void main() {
       expect(parsed!.left, 6);
       expect(parsed.right, 5);
       expect(parsed.operator, GamifyOperator.multiplication);
+    });
+
+    test('parse shumezimin pa hapesira me x', () {
+      final parsed = GamifyParser.parse('10x2');
+      expect(parsed, isNotNull);
+      expect(parsed!.left, 10);
+      expect(parsed.right, 2);
+      expect(parsed.operator, GamifyOperator.multiplication);
+    });
+
+    test('parse zbritjen me numer negativ ne anen e djathte', () {
+      final parsed = GamifyParser.parse('12 - -5');
+      expect(parsed, isNotNull);
+      expect(parsed!.left, 12);
+      expect(parsed.right, -5);
+      expect(parsed.operator, GamifyOperator.subtraction);
     });
 
     test('parse pjestimin me ÷', () {
@@ -71,6 +99,14 @@ void main() {
     test('kthehet null kur formati eshte i pavlefshem', () {
       final parsed = GamifyParser.parse('abc + 5');
       expect(parsed, isNull);
+    });
+
+    test('parse me kllapa rreth shprehjes', () {
+      final parsed = GamifyParser.parse('(12 + 5)');
+      expect(parsed, isNotNull);
+      expect(parsed!.left, 12);
+      expect(parsed.right, 5);
+      expect(parsed.operator, GamifyOperator.addition);
     });
   });
 }

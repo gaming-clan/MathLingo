@@ -58,24 +58,47 @@ class DistractorEngine {
     final distractors = options.toList()..shuffle(random);
     final picked = <int>[correctAnswer, ...distractors.take(3)];
 
-    // Fallback i kontrolluar derisa të kemi saktësisht 4 unike.
-    var offset = 2;
+    // Fallback i kontrolluar për raste me përgjigje të vogla.
+    // Fillimisht përdor kandidatë të besueshëm sipas operacionit,
+    // pastaj offset-e jo-lineare për të shmangur modele monotone +1,+2,+3.
+    for (final candidate in _smallNumberFallbackCandidates(
+      operation: operation,
+      correctAnswer: correctAnswer,
+      num1: num1,
+      num2: num2,
+    )) {
+      if (candidate > 0 && !picked.contains(candidate)) {
+        picked.add(candidate);
+      }
+      if (picked.toSet().length >= 4) {
+        break;
+      }
+    }
+
+    const fallbackOffsets = [2, 3, 5, 7, 10, 4, 6, 8, 9];
+    var idx = 0;
     while (picked.toSet().length < 4) {
+      final offset = fallbackOffsets[idx % fallbackOffsets.length];
       final up = correctAnswer + offset;
       if (up > 0 && !picked.contains(up)) {
         picked.add(up);
       }
-      if (picked.toSet().length >= 4) break;
+      if (picked.toSet().length >= 4) {
+        break;
+      }
 
       final down = correctAnswer - offset;
       if (down > 0 && !picked.contains(down)) {
         picked.add(down);
       }
-      offset++;
+      idx++;
     }
 
-    final unique = picked.toSet().toList()..shuffle(random);
-    return unique.take(4).toList();
+    final uniqueDistractors =
+        picked.where((v) => v != correctAnswer).toSet().toList()..shuffle(random);
+    final finalOptions = <int>[correctAnswer, ...uniqueDistractors.take(3)]
+      ..shuffle(random);
+    return finalOptions;
   }
 
   static Set<int> _operationSpecificCandidates(
@@ -131,5 +154,33 @@ class DistractorEngine {
       return null;
     }
     return parsed;
+  }
+
+  static List<int> _smallNumberFallbackCandidates({
+    required Operation operation,
+    required int correctAnswer,
+    required int num1,
+    required int num2,
+  }) {
+    switch (operation) {
+      case Operation.addition:
+        return [num1 + 1, num2 + 1, correctAnswer + num1, correctAnswer + 2];
+      case Operation.subtraction:
+        return [num1, num2, num1 + num2, correctAnswer + num2];
+      case Operation.multiplication:
+        return [
+          num1 + num2,
+          num1 * (num2 + 1),
+          (num1 + 1) * num2,
+          correctAnswer + num1,
+        ];
+      case Operation.division:
+        return [
+          num2,
+          num1,
+          num1 + num2,
+          if (num2 > 1) correctAnswer + (num2 - 1) else correctAnswer + 2,
+        ];
+    }
   }
 }
