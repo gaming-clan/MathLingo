@@ -134,7 +134,7 @@ class ChallengeNotifier extends StateNotifier<ChallengeState> {
         num2 = random.nextInt(maxNumber) + 1;
         answer = num1 + num2;
       case Operation.subtraction:
-        num1 = random.nextInt(maxNumber) + 2;
+        num1 = random.nextInt(maxNumber - 1) + 2;
         num2 = random.nextInt(num1 - 1) + 1;
         answer = num1 - num2;
       case Operation.multiplication:
@@ -145,11 +145,10 @@ class ChallengeNotifier extends StateNotifier<ChallengeState> {
         num2 = random.nextInt(multMax) + 1;
         answer = num1 * num2;
       case Operation.division:
-        final divMax = cfg.difficultyLevel == DifficultyLevel.level1
-            ? 5
-            : (cfg.difficultyLevel == DifficultyLevel.level2 ? 10 : 12);
-        answer = random.nextInt(divMax) + 1;
-        num2 = random.nextInt(divMax) + 1;
+        final divisorUpperBound = max(1, maxNumber ~/ 2);
+        num2 = random.nextInt(divisorUpperBound) + 1;
+        final maxFactor = max(1, maxNumber ~/ num2);
+        answer = random.nextInt(maxFactor) + 1;
         num1 = answer * num2;
     }
 

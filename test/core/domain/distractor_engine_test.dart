@@ -142,5 +142,22 @@ void main() {
       }
       expect(found, contains(12));
     });
+
+    test('pergjigje te vogla nuk prishin kontraten e opsioneve', () {
+      for (var seed = 0; seed < 120; seed++) {
+        final opts = DistractorEngine.generateFor(
+          operation: Operation.division,
+          correctAnswer: 1,
+          num1: 4,
+          num2: 4,
+          random: Random(seed),
+        );
+
+        expect(opts.length, 4);
+        expect(opts.toSet().length, 4);
+        expect(opts, contains(1));
+        expect(opts.every((o) => o > 0), isTrue);
+      }
+    });
   });
 }

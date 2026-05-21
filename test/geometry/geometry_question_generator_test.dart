@@ -7,6 +7,7 @@ import 'package:math_lingo/models/geometry_shape.dart';
 
 void main() {
   const generator = GeometryQuestionGenerator();
+  const schoolPi = 3.14;
 
   double roundToOneDecimal(double value) {
     return double.parse(value.toStringAsFixed(1));
@@ -36,8 +37,8 @@ void main() {
       case GeometryShape.circle:
         return roundToOneDecimal(
           calculationType == GeometryCalculationType.perimeter
-              ? 2 * pi * width
-              : pi * width * width,
+              ? 2 * schoolPi * width
+              : schoolPi * width * width,
         );
       case GeometryShape.parallelogram:
         return roundToOneDecimal((width * height).toDouble());
@@ -56,6 +57,15 @@ void main() {
       final q = generator.generate(Random(i + 1));
       expect(q.options.every((o) => o > 0), isTrue);
     }
+  });
+
+  test('generateOptions garanton 4 opsione edhe per pergjigje te vogla', () {
+    final options = generator.generateOptions(0.2, Random(7));
+
+    expect(options.length, 4);
+    expect(options.toSet().length, 4);
+    expect(options, contains(0.2));
+    expect(options.every((o) => o > 0), isTrue);
   });
 
   test('formula e pergjigjes eshte korrekte per cdo forme', () {
