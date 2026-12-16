@@ -51,6 +51,7 @@ dependencies:
   # === Charts — Sprint 12 ===
   fl_chart: ^0.70.0
   supabase_flutter: ^2.18.5
+  app_links: ^7.2.2
 
 dev_dependencies:
   flutter_test:

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../colors.dart';
-import '../../../core/services/cloud_init_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../responsive.dart';
 import '../../../shared/widgets/cosmic_button.dart';
 import '../../../shared/widgets/cosmic_top_bar.dart';
 import '../../../shared/widgets/glass_panel.dart';
 import '../providers/auth_provider.dart';
+import '../services/auth_service.dart';
 import 'parent_signup_screen.dart';
 
 /// Ekrani i hyrjes prindërore.
@@ -49,13 +49,12 @@ class _ParentSignInScreenState extends ConsumerState<ParentSignInScreen> {
       _showSnack(l10n.authResetEmailEnterFirst, isError: true);
       return;
     }
-    try {
-      await CloudInitService.client.auth.resetPasswordForEmail(email);
-      if (!mounted) return;
-      _showSnack(l10n.authResetEmailSent, isError: false);
-    } catch (_) {
-      _showSnack(l10n.authResetEmailError, isError: true);
-    }
+    final sent = await AuthService.sendPasswordResetEmail(email);
+    if (!mounted) return;
+    _showSnack(
+      sent ? l10n.authResetEmailSent : l10n.authResetEmailError,
+      isError: !sent,
+    );
   }
 
   void _showSnack(String message, {required bool isError}) {

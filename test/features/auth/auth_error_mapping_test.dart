@@ -8,6 +8,7 @@ void main() {
       'email_exists': 'authErrorEmailInUse',
       'email_address_invalid': 'authErrorInvalidEmail',
       'weak_password': 'authErrorWeakPassword',
+      'same_password': 'authErrorSamePassword',
       'user_not_found': 'authErrorUserNotFound',
       'invalid_credentials': 'authErrorWrongPassword',
       'over_request_rate_limit': 'authErrorTooManyRequests',
@@ -24,6 +25,19 @@ void main() {
     test('kod i panjohur ose null → authErrorUnknown', () {
       expect(AuthService.mapAuthErrorCode('something_new'), 'authErrorUnknown');
       expect(AuthService.mapAuthErrorCode(null), 'authErrorUnknown');
+    });
+  });
+
+  group('AuthService.isValidPassword', () {
+    test('pranon ≥8 karaktere me të paktën një shifër', () {
+      expect(AuthService.isValidPassword('abcdefg1'), isTrue);
+      expect(AuthService.isValidPassword('12345678'), isTrue);
+    });
+
+    test('refuzon fjalëkalime të shkurtra ose pa shifër', () {
+      expect(AuthService.isValidPassword('abc1'), isFalse);
+      expect(AuthService.isValidPassword('abcdefgh'), isFalse);
+      expect(AuthService.isValidPassword(''), isFalse);
     });
   });
 }
