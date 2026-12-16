@@ -537,6 +537,33 @@ class AppLocalizationsSq extends AppLocalizations {
   String get authResetEmailError => 'Ndodhi një gabim. Kontrollo email-in.';
 
   @override
+  String get authNewPasswordTitle => 'Vendos fjalëkalim të ri';
+
+  @override
+  String get authNewPasswordSubtitle =>
+      'Zgjidh një fjalëkalim të ri për llogarinë e prindit.';
+
+  @override
+  String get authNewPasswordLabel => 'Fjalëkalimi i ri';
+
+  @override
+  String get authNewPasswordSave => 'Ruaj fjalëkalimin';
+
+  @override
+  String get authNewPasswordSaving => 'Duke ruajtur...';
+
+  @override
+  String get authNewPasswordSuccess => 'Fjalëkalimi u ndryshua. Je i kyçur.';
+
+  @override
+  String get authResetLinkInvalid =>
+      'Lidhja e rivendosjes nuk vlen më. Kërko një email të ri.';
+
+  @override
+  String get authErrorSamePassword =>
+      'Fjalëkalimi i ri duhet të ndryshojë nga i vjetri.';
+
+  @override
   String get authPrivacyNote =>
       'Të dhënat ruhen me enkriptim. Nuk ndahen me palë të treta.';
 

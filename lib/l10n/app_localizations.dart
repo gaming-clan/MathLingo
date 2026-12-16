@@ -993,6 +993,54 @@ abstract class AppLocalizations {
   /// **'Ndodhi një gabim. Kontrollo email-in.'**
   String get authResetEmailError;
 
+  /// No description provided for @authNewPasswordTitle.
+  ///
+  /// In sq, this message translates to:
+  /// **'Vendos fjalëkalim të ri'**
+  String get authNewPasswordTitle;
+
+  /// No description provided for @authNewPasswordSubtitle.
+  ///
+  /// In sq, this message translates to:
+  /// **'Zgjidh një fjalëkalim të ri për llogarinë e prindit.'**
+  String get authNewPasswordSubtitle;
+
+  /// No description provided for @authNewPasswordLabel.
+  ///
+  /// In sq, this message translates to:
+  /// **'Fjalëkalimi i ri'**
+  String get authNewPasswordLabel;
+
+  /// No description provided for @authNewPasswordSave.
+  ///
+  /// In sq, this message translates to:
+  /// **'Ruaj fjalëkalimin'**
+  String get authNewPasswordSave;
+
+  /// No description provided for @authNewPasswordSaving.
+  ///
+  /// In sq, this message translates to:
+  /// **'Duke ruajtur...'**
+  String get authNewPasswordSaving;
+
+  /// No description provided for @authNewPasswordSuccess.
+  ///
+  /// In sq, this message translates to:
+  /// **'Fjalëkalimi u ndryshua. Je i kyçur.'**
+  String get authNewPasswordSuccess;
+
+  /// No description provided for @authResetLinkInvalid.
+  ///
+  /// In sq, this message translates to:
+  /// **'Lidhja e rivendosjes nuk vlen më. Kërko një email të ri.'**
+  String get authResetLinkInvalid;
+
+  /// No description provided for @authErrorSamePassword.
+  ///
+  /// In sq, this message translates to:
+  /// **'Fjalëkalimi i ri duhet të ndryshojë nga i vjetri.'**
+  String get authErrorSamePassword;
+
   /// No description provided for @authPrivacyNote.
   ///
   /// In sq, this message translates to:

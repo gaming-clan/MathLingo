@@ -76,6 +76,16 @@ class AuthNotifier extends StateNotifier<AuthState> {
     };
   }
 
+  /// Vendos fjalëkalimin e ri pas lidhjes së rivendosjes nga email-i.
+  Future<void> completePasswordRecovery(String newPassword) async {
+    state = const AuthStateLoading();
+    final result = await AuthService.completePasswordRecovery(newPassword);
+    state = switch (result) {
+      AuthSuccess(:final account) => AuthStateAuthenticated(account),
+      AuthFailure(:final messageKey) => AuthStateError(messageKey),
+    };
+  }
+
   Future<void> signOut() async {
     await AuthService.signOut();
     state = const AuthStateUnauthenticated();

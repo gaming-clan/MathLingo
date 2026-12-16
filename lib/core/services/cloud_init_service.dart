@@ -38,7 +38,13 @@ abstract final class CloudInitService {
     }
 
     try {
-      await Supabase.initialize(url: _url, publishableKey: _publishableKey);
+      await Supabase.initialize(
+        url: _url,
+        publishableKey: _publishableKey,
+        // Lidhjet e rivendosjes trajtohen nga PasswordRecoveryLinkHandler,
+        // i cili inicializon Supabase vetë kur aplikacioni hapet nga lidhja.
+        authOptions: const FlutterAuthClientOptions(detectSessionInUri: false),
+      );
       _initialized = true;
       debugPrint('[Cloud] Supabase u inicializua pas consent-it.');
       return true;

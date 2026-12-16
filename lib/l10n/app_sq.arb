@@ -443,6 +443,30 @@
   "authResetEmailError": "Ndodhi një gabim. Kontrollo email-in.",
   "@authResetEmailError": {},
 
+  "authNewPasswordTitle": "Vendos fjalëkalim të ri",
+  "@authNewPasswordTitle": {},
+
+  "authNewPasswordSubtitle": "Zgjidh një fjalëkalim të ri për llogarinë e prindit.",
+  "@authNewPasswordSubtitle": {},
+
+  "authNewPasswordLabel": "Fjalëkalimi i ri",
+  "@authNewPasswordLabel": {},
+
+  "authNewPasswordSave": "Ruaj fjalëkalimin",
+  "@authNewPasswordSave": {},
+
+  "authNewPasswordSaving": "Duke ruajtur...",
+  "@authNewPasswordSaving": {},
+
+  "authNewPasswordSuccess": "Fjalëkalimi u ndryshua. Je i kyçur.",
+  "@authNewPasswordSuccess": {},
+
+  "authResetLinkInvalid": "Lidhja e rivendosjes nuk vlen më. Kërko një email të ri.",
+  "@authResetLinkInvalid": {},
+
+  "authErrorSamePassword": "Fjalëkalimi i ri duhet të ndryshojë nga i vjetri.",
+  "@authErrorSamePassword": {},
+
   "authPrivacyNote": "Të dhënat ruhen me enkriptim. Nuk ndahen me palë të treta.",
   "@authPrivacyNote": {},
 
