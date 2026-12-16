@@ -1,8 +1,10 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:io' show SocketException;
+
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/services/firebase_init_service.dart';
+import '../../../core/services/cloud_init_service.dart';
 import '../models/parent_account.dart';
 
 // ---------------------------------------------------------------------------
@@ -38,7 +40,7 @@ abstract final class AuthService {
   static const String _boxName = 'parent_account';
   static const String _accountKey = 'current';
 
-  static FirebaseAuth get _auth => FirebaseAuth.instance;
+  static GoTrueClient get _auth => CloudInitService.client.auth;
 
   // ─── Regjistrim ──────────────────────────────────────────────────────────
 
@@ -47,8 +49,8 @@ abstract final class AuthService {
     required String email,
     required String password,
   }) async {
-    if (!FirebaseInitService.isInitialized) {
-      return const AuthFailure('authErrorFirebaseNotReady');
+    if (!CloudInitService.isInitialized) {
+      return const AuthFailure('authErrorCloudNotReady');
     }
     if (!_isValidEmail(email)) {
       return const AuthFailure('authErrorInvalidEmail');
@@ -58,23 +60,31 @@ abstract final class AuthService {
     }
 
     try {
-      final credential = await _auth.createUserWithEmailAndPassword(
+      final response = await _auth.signUp(
         email: email.trim(),
         password: password,
       );
-      final user = credential.user!;
+      final user = response.user;
+      if (user == null || response.session == null) {
+        // Konfirmimi i email-it është aktiv në projekt — duhet çaktivizuar
+        // (Authentication → Sign In / Providers → Confirm email).
+        debugPrint('[Auth] signUp pa sesion: konfirmimi i email-it është aktiv.');
+        return const AuthFailure('authErrorUnknown');
+      }
       final account = ParentAccount(
-        uid: user.uid,
+        uid: user.id,
         email: user.email ?? email.trim(),
         createdAt: DateTime.now(),
         cloudSyncEnabled: true,
       );
       await _saveAccountLocally(account);
-      debugPrint('[Auth] Prindi u regjistrua: ${user.uid}');
+      debugPrint('[Auth] Prindi u regjistrua: ${user.id}');
       return AuthSuccess(account);
-    } on FirebaseAuthException catch (e) {
-      debugPrint('[Auth] FirebaseAuthException signUp: ${e.code}');
-      return AuthFailure(_mapFirebaseError(e.code));
+    } on AuthException catch (e) {
+      debugPrint('[Auth] AuthException signUp: ${e.code ?? e.statusCode}');
+      return AuthFailure(_mapAuthError(e));
+    } on SocketException {
+      return const AuthFailure('authErrorNetwork');
     } catch (e) {
       debugPrint('[Auth] Gabim i papritur signUp: $e');
       return const AuthFailure('authErrorUnknown');
@@ -88,32 +98,68 @@ abstract final class AuthService {
     required String email,
     required String password,
   }) async {
-    if (!FirebaseInitService.isInitialized) {
-      return const AuthFailure('authErrorFirebaseNotReady');
+    if (!CloudInitService.isInitialized) {
+      return const AuthFailure('authErrorCloudNotReady');
     }
 
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
+      final response = await _signInWithLegacyFallback(
         email: email.trim(),
         password: password,
       );
-      final user = credential.user!;
-      var account = await _loadAccountLocally();
-      account ??= ParentAccount(
-        uid: user.uid,
-        email: user.email ?? email.trim(),
-        createdAt: DateTime.now(),
-        cloudSyncEnabled: true,
-      );
+      final user = response.user!;
+      // Ruaj metadatat lokale vetëm nëse i përkasin të njëjtit përdorues.
+      // (Pas migrimit nga Firebase, llogaria lokale mund të ketë UID-në e vjetër.)
+      final local = await _loadAccountLocally();
+      final account = local != null && local.uid == user.id
+          ? local
+          : ParentAccount(
+              uid: user.id,
+              email: user.email ?? email.trim(),
+              createdAt: local?.createdAt ?? DateTime.now(),
+              cloudSyncEnabled: true,
+            );
       await _saveAccountLocally(account);
-      debugPrint('[Auth] Prindi hyri: ${user.uid}');
+      debugPrint('[Auth] Prindi hyri: ${user.id}');
       return AuthSuccess(account);
-    } on FirebaseAuthException catch (e) {
-      debugPrint('[Auth] FirebaseAuthException signIn: ${e.code}');
-      return AuthFailure(_mapFirebaseError(e.code));
+    } on AuthException catch (e) {
+      debugPrint('[Auth] AuthException signIn: ${e.code ?? e.statusCode}');
+      return AuthFailure(_mapAuthError(e));
+    } on SocketException {
+      return const AuthFailure('authErrorNetwork');
     } catch (e) {
       debugPrint('[Auth] Gabim i papritur signIn: $e');
       return const AuthFailure('authErrorUnknown');
+    }
+  }
+
+  /// Hyrje me fallback për prindërit e migruar nga Firebase Auth.
+  ///
+  /// Nëse Supabase kthen `invalid_credentials`, provon një herë Edge Function
+  /// `firebase-legacy-login`, e cila verifikon fjalëkalimin kundrejt hash-it
+  /// të vjetër Firebase dhe e vendos në Supabase. Pastaj riprovon hyrjen.
+  /// Çdo gabim i fallback-ut injorohet → kthehet gabimi origjinal.
+  static Future<AuthResponse> _signInWithLegacyFallback({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      return await _auth.signInWithPassword(email: email, password: password);
+    } on AuthException catch (e) {
+      if (e.code != 'invalid_credentials') rethrow;
+      var migrated = false;
+      try {
+        final res = await CloudInitService.client.functions.invoke(
+          'firebase-legacy-login',
+          body: {'email': email, 'password': password},
+        );
+        migrated = res.data is Map && (res.data as Map)['migrated'] == true;
+      } catch (fallbackError) {
+        debugPrint('[Auth] Fallback Firebase dështoi: $fallbackError');
+      }
+      if (!migrated) rethrow;
+      debugPrint('[Auth] Fjalëkalimi u migrua nga Firebase.');
+      return _auth.signInWithPassword(email: email, password: password);
     }
   }
 
@@ -121,7 +167,7 @@ abstract final class AuthService {
 
   /// Dalje nga llogaria. Të dhënat lokale mbeten.
   static Future<void> signOut() async {
-    if (!FirebaseInitService.isInitialized) return;
+    if (!CloudInitService.isInitialized) return;
     await _auth.signOut();
     await _clearAccountLocally();
     debugPrint('[Auth] Prindi doli nga llogaria.');
@@ -129,20 +175,25 @@ abstract final class AuthService {
 
   // ─── Fshirje llogarie ─────────────────────────────────────────────────────
 
-  /// Fshin llogarinë Firebase dhe të dhënat lokale.
+  /// Fshin llogarinë Supabase dhe të dhënat lokale.
   /// Zbaton GDPR Nenin 17 — e drejta e fshirjes.
-  /// Thirrësi duhet të fshijë Firestore DATA veçmas nëpërmjet SyncService.
+  ///
+  /// Përdor RPC `delete_my_account` (security definer) sepse klienti nuk mund
+  /// të fshijë veten nga `auth.users`. Kaskada në DB pastron edhe të dhënat
+  /// cloud; SyncService.deleteAllUserData thirret më parë si mbrojtje shtesë.
   static Future<bool> deleteAccount() async {
-    if (!FirebaseInitService.isInitialized) return false;
+    if (!CloudInitService.isInitialized) return false;
 
     try {
       final user = _auth.currentUser;
       if (user == null) return false;
-      await user.delete();
+      await CloudInitService.client.rpc<void>('delete_my_account');
+      // Sesioni nuk është më i vlefshëm në server — pastro vetëm lokalisht.
+      await _auth.signOut(scope: SignOutScope.local);
       await _clearAccountLocally();
-      debugPrint('[Auth] Llogaria u fshi: ${user.uid}');
+      debugPrint('[Auth] Llogaria u fshi: ${user.id}');
       return true;
-    } on FirebaseAuthException catch (e) {
+    } on PostgrestException catch (e) {
       debugPrint('[Auth] Gabim fshirje llogarie: ${e.code}');
       return false;
     } catch (e) {
@@ -160,7 +211,7 @@ abstract final class AuthService {
 
   /// A është prindi i kyçur?
   static bool get isSignedIn =>
-      FirebaseInitService.isInitialized && _auth.currentUser != null;
+      CloudInitService.isInitialized && _auth.currentUser != null;
 
   /// B-02: Përditëso `lastSyncAt` në Hive pas sinkronizimit të suksesshëm.
   static Future<void> updateLastSyncAt(DateTime when) async {
@@ -194,16 +245,24 @@ abstract final class AuthService {
   static bool _isValidPassword(String password) =>
       password.length >= 8 && password.contains(RegExp(r'\d'));
 
-  static String _mapFirebaseError(String code) => switch (code) {
-        'email-already-in-use' => 'authErrorEmailInUse',
-        'invalid-email' => 'authErrorInvalidEmail',
-        'weak-password' => 'authErrorWeakPassword',
-        'user-not-found' => 'authErrorUserNotFound',
-        'wrong-password' => 'authErrorWrongPassword',
-        'invalid-credential' => 'authErrorWrongPassword',
-        'too-many-requests' => 'authErrorTooManyRequests',
-        'network-request-failed' => 'authErrorNetwork',
-        'user-disabled' => 'authErrorUserDisabled',
+  /// Përkthen kodet e gabimit të Supabase Auth në çelësa ARB.
+  /// Shih https://supabase.com/docs/guides/auth/debugging/error-codes
+  @visibleForTesting
+  static String mapAuthErrorCode(String? code) => switch (code) {
+        'user_already_exists' || 'email_exists' => 'authErrorEmailInUse',
+        'email_address_invalid' || 'validation_failed' => 'authErrorInvalidEmail',
+        'weak_password' => 'authErrorWeakPassword',
+        'user_not_found' => 'authErrorUserNotFound',
+        'invalid_credentials' => 'authErrorWrongPassword',
+        'over_request_rate_limit' ||
+        'over_email_send_rate_limit' =>
+          'authErrorTooManyRequests',
+        'user_banned' => 'authErrorUserDisabled',
         _ => 'authErrorUnknown',
       };
+
+  static String _mapAuthError(AuthException e) {
+    if (e is AuthRetryableFetchException) return 'authErrorNetwork';
+    return mapAuthErrorCode(e.code);
+  }
 }

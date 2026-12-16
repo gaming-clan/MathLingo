@@ -45,3 +45,13 @@ render.experimental.xml
 
 # Android Profiling
 *.hprof
+
+# Supabase — URL + publishable key për build lokal (--dart-define-from-file).
+# Asnjëherë mos vendos fjalëkalimin e DB apo service_role key në app.
+supabase.env.json
+# Supabase CLI / skriptet e migrimit
+supabase/.temp/
+supabase/.branches/
+.env
+scripts/firebase-migration/export/
+scripts/firebase-migration/node_modules/

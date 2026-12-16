@@ -1,0 +1,14 @@
+{
+  "name": "mathlingo-firebase-migration",
+  "private": true,
+  "type": "module",
+  "description": "Import një-herësh Firebase Auth + Firestore → Supabase",
+  "scripts": {
+    "dry-run": "node import.mjs --dry-run",
+    "import": "node import.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "firebase-admin": "^13.0.0"
+  }
+}

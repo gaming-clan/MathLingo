@@ -6,7 +6,10 @@ import '../../../core/services/family_profile_service.dart';
 /// Dialog për verifikimin e PIN-it prindëror.
 ///
 /// Kthen `true` nëse PIN-i është i saktë (ose nuk ekziston PIN).
-/// Kthen `false` nëse përdoruesi anuloi ose PIN-i ishte i gabuar 3 herë.
+/// Kthen `false` nëse përdoruesi anuloi.
+///
+/// Tentativat e gabuara numërohen dhe bllokohen nga [FamilyProfileService]
+/// (gjendje e ruajtur), jo nga dialogu — rihapja e tij nuk i rivendos.
 class ParentPinDialog extends StatefulWidget {
   const ParentPinDialog({super.key});
 
@@ -28,8 +31,16 @@ class ParentPinDialog extends StatefulWidget {
 class _ParentPinDialogState extends State<ParentPinDialog> {
   final _controller = TextEditingController();
   String? _errorText;
-  int _attempts = 0;
-  static const _maxAttempts = 3;
+  bool _checking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final until = FamilyProfileService.pinLockedUntil;
+    if (until != null && DateTime.now().isBefore(until)) {
+      _errorText = _lockedMessage(until.difference(DateTime.now()));
+    }
+  }
 
   @override
   void dispose() {
@@ -37,22 +48,32 @@ class _ParentPinDialogState extends State<ParentPinDialog> {
     super.dispose();
   }
 
-  void _onConfirm() {
+  static String _lockedMessage(Duration d) {
+    final secs = d.inSeconds + 1;
+    final wait = secs >= 60 ? '${(secs / 60).ceil()} min' : '$secs sekonda';
+    return 'Shumë tentativa të gabuara. Provo sërish pas $wait.';
+  }
+
+  Future<void> _onConfirm() async {
+    if (_checking) return;
     final pin = _controller.text.trim();
-    if (FamilyProfileService.verifyParentPin(pin)) {
+    setState(() => _checking = true);
+    final result = await FamilyProfileService.verifyParentPin(pin);
+    if (!mounted) return;
+    if (result is PinAccepted) {
       Navigator.of(context).pop(true);
-    } else {
-      _attempts++;
-      if (_attempts >= _maxAttempts) {
-        Navigator.of(context).pop(false);
-        return;
-      }
-      setState(() {
-        _errorText =
-            'PIN i gabuar. Mbeten ${_maxAttempts - _attempts} tentativa.';
-        _controller.clear();
-      });
+      return;
     }
+    setState(() {
+      _checking = false;
+      _controller.clear();
+      _errorText = switch (result) {
+        PinLockedOut(:final remaining) => _lockedMessage(remaining),
+        PinRejected(:final attemptsLeftBeforeLockout) =>
+          'PIN i gabuar. Mbeten $attemptsLeftBeforeLockout tentativa para bllokimit.',
+        PinAccepted() => null,
+      };
+    });
   }
 
   @override
@@ -115,7 +136,7 @@ class _ParentPinDialogState extends State<ParentPinDialog> {
           ),
         ),
         FilledButton(
-          onPressed: _onConfirm,
+          onPressed: _checking ? null : _onConfirm,
           style: FilledButton.styleFrom(
             backgroundColor: CosmicColors.primaryContainer,
           ),

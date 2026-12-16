@@ -32,7 +32,7 @@ class WeeklyStatsError extends WeeklyStatsState {
 
 // ─── Notifier ────────────────────────────────────────────────────────────────
 
-/// Menaxhon statistikat e 7 ditëve të fundit nga Firestore.
+/// Menaxhon statistikat e 7 ditëve të fundit nga Supabase.
 ///
 /// Thirret nga `ParentReportScreen` — nuk ndërhyn asnjëherë automatikisht
 /// gjatë lojës. Dështimi i rrjetit reflektohet si `WeeklyStatsError`
@@ -83,7 +83,7 @@ class WeeklyStatsNotifier extends StateNotifier<WeeklyStatsState> {
     }
   }
 
-  /// Rifresko të dhënat (pull i ri nga Firestore).
+  /// Rifresko të dhënat (pull i ri nga Supabase).
   Future<void> refresh() => load();
 }
 

@@ -12,7 +12,7 @@ import 'parent_signin_screen.dart';
 
 /// Ekrani i regjistrimit prindëror.
 ///
-/// Aksesues vetëm nga SettingsScreen pas inicializimit të Firebase.
+/// Aksesues vetëm nga SettingsScreen pas inicializimit të Supabase.
 /// Fëmija nuk e sheh dhe nuk e akseson kurrë këtë ekran.
 class ParentSignUpScreen extends ConsumerStatefulWidget {
   const ParentSignUpScreen({super.key});
@@ -70,7 +70,7 @@ class _ParentSignUpScreenState extends ConsumerState<ParentSignUpScreen> {
         'authErrorWeakPassword' => l10n.authErrorWeakPassword,
         'authErrorTooManyRequests' => l10n.authErrorTooManyRequests,
         'authErrorNetwork' => l10n.authErrorNetwork,
-        'authErrorFirebaseNotReady' => l10n.authErrorFirebaseNotReady,
+        'authErrorCloudNotReady' => l10n.authErrorCloudNotReady,
         _ => l10n.authErrorUnknown,
       };
 

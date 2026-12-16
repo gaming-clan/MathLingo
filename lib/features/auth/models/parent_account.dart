@@ -1,6 +1,6 @@
 /// Modeli i llogarisë prindërore.
 ///
-/// Ruan vetëm informacionin minimal — UID Firebase dhe email-in.
+/// Ruan vetëm informacionin minimal — UID e Supabase Auth dhe email-in.
 /// NDALIM: Asnjë të dhënë fëmijësh nuk ruhet këtu (vetëm te FamilyProfile).
 ///
 /// Persistohet te Hive box `parent_account` me serialiazim manual (pa codegen).
@@ -13,7 +13,7 @@ class ParentAccount {
     this.lastSyncAt,
   });
 
-  /// Firebase UID — identifikuesi kryesor, jo email.
+  /// Supabase Auth user id (UUID) — identifikuesi kryesor, jo email.
   final String uid;
 
   final String email;

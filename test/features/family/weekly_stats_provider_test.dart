@@ -101,7 +101,7 @@ Future<WeeklyStatsState> _loadState(ProviderContainer container) async {
 
 void main() {
   group('weeklyStatsProvider', () {
-    test('kur cloud aktiv kthen 7 dite nga Firestore', () async {
+    test('kur cloud aktiv kthen 7 dite nga Supabase', () async {
       final child = _child();
       final container = ProviderContainer(
         overrides: [
