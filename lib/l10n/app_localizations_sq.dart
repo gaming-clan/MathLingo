@@ -567,8 +567,7 @@ class AppLocalizationsSq extends AppLocalizations {
   String get authErrorNetwork => 'Problem me lidhjen. Kontrollo internetin.';
 
   @override
-  String get authErrorFirebaseNotReady =>
-      'Shërbimi nuk është gati. Provo sërish.';
+  String get authErrorCloudNotReady => 'Shërbimi nuk është gati. Provo sërish.';
 
   @override
   String get authErrorUserDisabled => 'Kjo llogari është çaktivizuar.';

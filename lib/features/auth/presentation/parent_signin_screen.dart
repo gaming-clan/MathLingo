@@ -1,8 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../colors.dart';
+import '../../../core/services/cloud_init_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../responsive.dart';
 import '../../../shared/widgets/cosmic_button.dart';
@@ -13,7 +13,7 @@ import 'parent_signup_screen.dart';
 
 /// Ekrani i hyrjes prindërore.
 ///
-/// Aksesues vetëm nga SettingsScreen pas inicializimit të Firebase.
+/// Aksesues vetëm nga SettingsScreen pas inicializimit të Supabase.
 class ParentSignInScreen extends ConsumerStatefulWidget {
   const ParentSignInScreen({super.key});
 
@@ -50,7 +50,7 @@ class _ParentSignInScreenState extends ConsumerState<ParentSignInScreen> {
       return;
     }
     try {
-      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      await CloudInitService.client.auth.resetPasswordForEmail(email);
       if (!mounted) return;
       _showSnack(l10n.authResetEmailSent, isError: false);
     } catch (_) {
@@ -76,7 +76,7 @@ class _ParentSignInScreenState extends ConsumerState<ParentSignInScreen> {
         'authErrorWrongPassword' => l10n.authErrorWrongPassword,
         'authErrorTooManyRequests' => l10n.authErrorTooManyRequests,
         'authErrorNetwork' => l10n.authErrorNetwork,
-        'authErrorFirebaseNotReady' => l10n.authErrorFirebaseNotReady,
+        'authErrorCloudNotReady' => l10n.authErrorCloudNotReady,
         'authErrorUserDisabled' => l10n.authErrorUserDisabled,
         'authErrorEmptyFields' => l10n.authErrorEmptyFields,
         _ => l10n.authErrorUnknown,

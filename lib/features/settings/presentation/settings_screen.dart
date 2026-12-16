@@ -7,7 +7,7 @@ import '../../../core/services/audio_service.dart';
 import '../../../core/services/cloud_account_deletion_service.dart';
 import '../../../core/services/data_export_service.dart';
 import '../../../core/services/family_profile_service.dart';
-import '../../../core/services/firebase_init_service.dart';
+import '../../../core/services/cloud_init_service.dart';
 import '../../../core/services/hive_consent_repository.dart';
 import '../../../core/sync/sync_service.dart';
 import '../../../features/achievements/presentation/badge_display_screen.dart';
@@ -61,7 +61,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (mounted) setState(() => _isExporting = false);
   }
 
-  Future<void> _onInitFirebase(BuildContext ctx, Widget destination) async {
+  Future<void> _onInitCloud(BuildContext ctx, Widget destination) async {
     if (FamilyProfileService.hasParentPin) {
       final ok = await ParentPinDialog.verify(ctx);
       if (!ok || !ctx.mounted) return;
@@ -77,7 +77,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (granted != true || !ctx.mounted) return;
     }
 
-    final ok = await FirebaseInitService.initialize();
+    final ok = await CloudInitService.initialize();
     if (!ok) {
       if (!ctx.mounted) return;
       ScaffoldMessenger.of(ctx).showSnackBar(
@@ -130,7 +130,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: 24),
 
             // ── Seksioni: Sinkronizimi Cloud ──────────────────────────────────
-            _CloudSyncSection(onInitFirebase: _onInitFirebase),
+            _CloudSyncSection(onInitCloud: _onInitCloud),
             const SizedBox(height: 24),
 
             // ── Seksioni: Gamifikimi ─────────────────────────────────────────
@@ -376,10 +376,10 @@ class _SettingsTile extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _CloudSyncSection extends ConsumerStatefulWidget {
-  const _CloudSyncSection({required this.onInitFirebase});
+  const _CloudSyncSection({required this.onInitCloud});
 
   final Future<void> Function(BuildContext ctx, Widget destination)
-      onInitFirebase;
+      onInitCloud;
 
   @override
   ConsumerState<_CloudSyncSection> createState() => _CloudSyncSectionState();
@@ -628,7 +628,7 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
                     icon: Icons.person_add_outlined,
                     title: 'Krijo llogari prindi',
                     subtitle: 'Rezervo progresin në cloud',
-                    onTap: () => widget.onInitFirebase(
+                    onTap: () => widget.onInitCloud(
                         context, const ParentSignUpScreen()),
                   ),
                   const Divider(
@@ -639,7 +639,7 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
                     icon: Icons.login_outlined,
                     title: 'Hyr në llogari',
                     subtitle: 'Sinkronizo midis pajisjeve',
-                    onTap: () => widget.onInitFirebase(
+                    onTap: () => widget.onInitCloud(
                         context, const ParentSignInScreen()),
                   ),
                   if (_hasConsent) ...[

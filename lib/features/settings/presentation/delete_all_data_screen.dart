@@ -5,7 +5,7 @@ import '../../../colors.dart';
 import '../../../core/providers/family_provider.dart';
 import '../../../core/services/achievement_service.dart';
 import '../../../core/services/family_profile_service.dart';
-import '../../../core/services/firebase_init_service.dart';
+import '../../../core/services/cloud_init_service.dart';
 import '../../../core/services/hive_consent_repository.dart';
 import '../../../core/sync/sync_service.dart';
 import '../../../responsive.dart';
@@ -75,7 +75,7 @@ class _DeleteAllDataScreenState extends ConsumerState<DeleteAllDataScreen> {
     final childIds = family?.children.map((c) => c.id).toList() ?? [];
 
     // Fshi të dhënat cloud nëse prindi është i kyçur (GDPR Neni 17)
-    if (FirebaseInitService.isInitialized) {
+    if (CloudInitService.isInitialized) {
       final authState = ref.read(authProvider);
       if (authState is AuthStateAuthenticated) {
         final deletedCloudData = await ref

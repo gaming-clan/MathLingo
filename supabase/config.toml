@@ -1,0 +1,5 @@
+project_id = "zmvtpzyyobqpprcqzcox"
+
+# Thirret para hyrjes (pa sesion), me çelësin publik — jo JWT.
+[functions.firebase-legacy-login]
+verify_jwt = false

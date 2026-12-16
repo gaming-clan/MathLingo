@@ -470,8 +470,8 @@
   "authErrorNetwork": "Problem me lidhjen. Kontrollo internetin.",
   "@authErrorNetwork": {},
 
-  "authErrorFirebaseNotReady": "Shërbimi nuk është gati. Provo sërish.",
-  "@authErrorFirebaseNotReady": {},
+  "authErrorCloudNotReady": "Shërbimi nuk është gati. Provo sërish.",
+  "@authErrorCloudNotReady": {},
 
   "authErrorUserDisabled": "Kjo llogari është çaktivizuar.",
   "@authErrorUserDisabled": {},

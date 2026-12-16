@@ -1047,11 +1047,11 @@ abstract class AppLocalizations {
   /// **'Problem me lidhjen. Kontrollo internetin.'**
   String get authErrorNetwork;
 
-  /// No description provided for @authErrorFirebaseNotReady.
+  /// No description provided for @authErrorCloudNotReady.
   ///
   /// In sq, this message translates to:
   /// **'Shërbimi nuk është gati. Provo sërish.'**
-  String get authErrorFirebaseNotReady;
+  String get authErrorCloudNotReady;
 
   /// No description provided for @authErrorUserDisabled.
   ///

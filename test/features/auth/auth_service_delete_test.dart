@@ -4,7 +4,7 @@ import 'package:math_lingo/core/services/cloud_account_deletion_service.dart';
 void main() {
   const service = CloudAccountDeletionService();
 
-  test('fshin Firestore para Auth dhe revokon consent pas suksesit', () async {
+  test('fshin të dhënat cloud para Auth dhe revokon consent pas suksesit', () async {
     final operations = <String>[];
 
     final result = await service.deleteAccount(

@@ -48,12 +48,9 @@ dependencies:
   audioplayers: 6.0.0
 
   # === Firebase — Sprint 10B ===
-  firebase_core: ^3.4.0
-  firebase_auth: ^5.2.0
-  cloud_firestore: ^5.3.0
-
   # === Charts — Sprint 12 ===
   fl_chart: ^0.70.0
+  supabase_flutter: ^2.18.5
 
 dev_dependencies:
   flutter_test:

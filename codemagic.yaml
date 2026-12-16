@@ -39,6 +39,8 @@ workflows:
     environment:
       java: default
       ndk: r21e
+      groups:
+        - supabase # SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
     triggering:
       events:
         - push
@@ -52,7 +54,9 @@ workflows:
           flutter pub get
       - name: Build signed APK
         script: |
-          flutter build apk --release --verbose
+          flutter build apk --release --verbose \
+            --dart-define=SUPABASE_URL=$SUPABASE_URL \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY
     artifacts:
       - build/app/outputs/apk/release/app-release.apk
     publishing:

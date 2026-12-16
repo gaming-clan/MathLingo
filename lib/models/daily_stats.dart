@@ -1,7 +1,7 @@
 /// Agregati ditor i statistikave të fëmijës.
 ///
-/// Pasqyron saktësisht strukturën e dokumentit Firestore
-/// `users/{uid}/children/{childId}/daily_stats/{yyyy-MM-dd}`.
+/// Pasqyron rreshtin e tabelës Supabase `daily_stats`
+/// (kolonat kthehen me emra camelCase nga SyncService.pullWeeklyStats).
 ///
 /// Fushë `modules` është opsionale — mund të mungojë në dokumente
 /// të vjetra ose kur nuk transmetohet moduleKey gjatë sesionit.

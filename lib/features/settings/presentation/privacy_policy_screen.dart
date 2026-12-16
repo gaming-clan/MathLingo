@@ -61,10 +61,10 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       ? 'Sinkronizimi cloud është aktiv sipas pëlqimit tuaj '
                           'prindëror të dhënë më ${_formatConsentDate(consent.grantedAt)}. '
                           'Pseudonimet, progresi dhe statistikat e fëmijëve dërgohen '
-                      'të enkriptuara në Firebase për sinkronizim ndërmjet pajisjeve. '
+                      'të enkriptuara në Supabase për sinkronizim ndërmjet pajisjeve. '
                       'Mund ta ndaloni nga Cilësimet pa fshirë të dhënat lokale.'
                       : 'Sinkronizimi cloud nuk është aktiv. Në këtë gjendje, '
-                          'MathLingo nuk dërgon të dhëna mësimore në Firebase apo '
+                          'MathLingo nuk dërgon të dhëna mësimore në Supabase apo '
                           'në serverë të jashtëm.',
                 ),
                 if (hasConsent)
