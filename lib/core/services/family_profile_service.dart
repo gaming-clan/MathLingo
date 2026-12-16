@@ -1,3 +1,8 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../models/child_profile.dart';
@@ -201,15 +206,43 @@ class FamilyProfileService {
   static const String _pinKey = 'parent_pin';
 
   /// Vendos PIN-in prindëror (4 shifra).
+  /// Ruhet si hash i kripur (salt:sha256), kurrë në tekst të thjeshtë.
   static Future<void> setParentPin(String pin) async {
-    await _box.put(_pinKey, pin);
+    await _box.put(_pinKey, _hashPin(pin));
   }
 
   /// Kthen `true` nëse PIN-i i vendosur është i saktë.
   static bool verifyParentPin(String pin) {
     final stored = _box.get(_pinKey) as String?;
     if (stored == null) return true; // pa PIN → lejo gjithmonë
-    return stored == pin;
+
+    if (!stored.contains(':')) {
+      // Format i vjetër (tekst i thjeshtë) — migro në hash nëse përputhet.
+      final legacyMatches = stored == pin;
+      if (legacyMatches) {
+        unawaited(setParentPin(pin));
+      }
+      return legacyMatches;
+    }
+
+    final parts = stored.split(':');
+    final salt = parts[0];
+    final expectedHash = parts[1];
+    return _hashWithSalt(pin, salt) == expectedHash;
+  }
+
+  static String _hashPin(String pin) {
+    final salt = _generateSalt();
+    return '$salt:${_hashWithSalt(pin, salt)}';
+  }
+
+  static String _hashWithSalt(String pin, String salt) =>
+      sha256.convert(utf8.encode('$salt:$pin')).toString();
+
+  static String _generateSalt() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    return base64UrlEncode(bytes);
   }
 
   /// A është konfiguruar PIN-i prindëror.

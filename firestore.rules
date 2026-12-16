@@ -21,6 +21,12 @@ service cloud.firestore {
       match /children/{childId} {
         allow read, write: if isOwner(uid);
 
+        // ── Info subcollection (pseudonym, avatarIndex — used by SyncService) ──
+        match /info/{infoId} {
+          allow read: if isOwner(uid);
+          allow write: if isOwner(uid);
+        }
+
         // ── Progress subcollection ────────────────────────────────────────
         match /progress/{progressId} {
           allow read, write: if isOwner(uid);

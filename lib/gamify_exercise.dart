@@ -34,6 +34,9 @@ class _GamifyExerciseScreenState extends State<GamifyExerciseScreen> {
     try {
       final XFile? pickedFile = await _imagePicker.pickImage(
         source: ImageSource.camera,
+        maxWidth: 2048,
+        maxHeight: 2048,
+        imageQuality: 90,
       );
 
       if (pickedFile != null) {
@@ -55,6 +58,9 @@ class _GamifyExerciseScreenState extends State<GamifyExerciseScreen> {
     try {
       final XFile? pickedFile = await _imagePicker.pickImage(
         source: ImageSource.gallery,
+        maxWidth: 2048,
+        maxHeight: 2048,
+        imageQuality: 90,
       );
 
       if (pickedFile != null) {
