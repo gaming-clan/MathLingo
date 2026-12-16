@@ -52,16 +52,18 @@ Deno.serve(async (req) => {
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 
-  const { data: row, error } = await admin
-    .from("firebase_legacy_passwords")
-    .select("user_id, password_hash, password_salt")
-    .eq("email", email.trim().toLowerCase())
-    .maybeSingle();
+  // Numëron tentativën atomikisht dhe kthen hash-in vetëm nëse llogaria nuk
+  // është e bllokuar (shih migrimin 20261216000100). Kjo funksion anashkalon
+  // rate-limit-in e Supabase Auth, prandaj kufiri vendoset këtu.
+  const { data: rows, error } = await admin.rpc("firebase_legacy_begin_attempt", {
+    p_email: email,
+  });
   if (error) {
     console.error("firebase-legacy-login: lookup failed", error.message);
     return json({ error: "server_error" }, 500);
   }
-  // Përgjigje e njëjtë për "s'ka hash" dhe "fjalëkalim i gabuar".
+  const row = Array.isArray(rows) ? rows[0] : undefined;
+  // Përgjigje e njëjtë për "s'ka hash", "e bllokuar" dhe "fjalëkalim i gabuar".
   if (!row) return json({ migrated: false });
 
   const ok = await verifyFirebasePassword(
