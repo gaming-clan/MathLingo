@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:math';
 
-import 'package:crypto/crypto.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../../models/child_profile.dart';
 import '../../models/family_profile.dart';
+import '../security/secret_hasher.dart';
 
 /// Shërbimi i profilit familjar — i vetmi pikë e shkrimit te Hive.
 ///
@@ -204,45 +203,67 @@ class FamilyProfileService {
   }
 
   static const String _pinKey = 'parent_pin';
+  static const String _pinFailuresKey = 'parent_pin_failures';
+  static const String _pinLockedUntilKey = 'parent_pin_locked_until';
+
+  /// Tentativa të lira para bllokimit të parë.
+  static const int pinFreeAttempts = 5;
+  static const Duration _firstLockout = Duration(seconds: 30);
+  static const Duration _maxLockout = Duration(minutes: 15);
 
   /// Vendos PIN-in prindëror (4 shifra).
-  /// Ruhet si hash i kripur (salt:sha256), kurrë në tekst të thjeshtë.
+  /// Ruhet si hash PBKDF2 (shih [SecretHasher]), kurrë në tekst të thjeshtë.
+  /// Rivendos numëruesin e tentativave të dështuara.
   static Future<void> setParentPin(String pin) async {
-    await _box.put(_pinKey, _hashPin(pin));
+    await _box.put(_pinKey, await SecretHasher.hash(pin));
+    await _resetPinFailures();
   }
 
-  /// Kthen `true` nëse PIN-i i vendosur është i saktë.
-  static bool verifyParentPin(String pin) {
+  /// Verifikon PIN-in prindëror me bllokim progresiv.
+  ///
+  /// Pas [pinFreeAttempts] gabimeve, çdo gabim i ri bllokon verifikimin për
+  /// 30 s, 1 min, 2 min … deri në 15 min. Gjendja ruhet në Hive, prandaj
+  /// mbyllja e dialogut apo rinisja e aplikacionit nuk e anashkalon.
+  /// Hash-et e formateve të vjetra rillogariten automatikisht pas suksesit.
+  static Future<PinCheckResult> verifyParentPin(String pin, {DateTime? now}) async {
     final stored = _box.get(_pinKey) as String?;
-    if (stored == null) return true; // pa PIN → lejo gjithmonë
+    if (stored == null) return const PinAccepted(); // pa PIN → lejo gjithmonë
 
-    if (!stored.contains(':')) {
-      // Format i vjetër (tekst i thjeshtë) — migro në hash nëse përputhet.
-      final legacyMatches = stored == pin;
-      if (legacyMatches) {
-        unawaited(setParentPin(pin));
-      }
-      return legacyMatches;
+    final t = now ?? DateTime.now();
+    final lockedUntil = pinLockedUntil;
+    if (lockedUntil != null && t.isBefore(lockedUntil)) {
+      return PinLockedOut(lockedUntil.difference(t));
     }
 
-    final parts = stored.split(':');
-    final salt = parts[0];
-    final expectedHash = parts[1];
-    return _hashWithSalt(pin, salt) == expectedHash;
+    if (await SecretHasher.verify(pin, stored)) {
+      await _resetPinFailures();
+      if (SecretHasher.needsRehash(stored)) {
+        await _box.put(_pinKey, await SecretHasher.hash(pin));
+      }
+      return const PinAccepted();
+    }
+
+    final failures = ((_box.get(_pinFailuresKey) as int?) ?? 0) + 1;
+    await _box.put(_pinFailuresKey, failures);
+    if (failures >= pinFreeAttempts) {
+      final steps = failures - pinFreeAttempts; // 0, 1, 2, …
+      final ms = _firstLockout.inMilliseconds * (1 << min(steps, 10));
+      final lock = Duration(milliseconds: min(ms, _maxLockout.inMilliseconds));
+      await _box.put(_pinLockedUntilKey, t.add(lock).millisecondsSinceEpoch);
+      return PinLockedOut(lock);
+    }
+    return PinRejected(pinFreeAttempts - failures);
   }
 
-  static String _hashPin(String pin) {
-    final salt = _generateSalt();
-    return '$salt:${_hashWithSalt(pin, salt)}';
+  /// Koha deri kur PIN-i është i bllokuar, ose null.
+  static DateTime? get pinLockedUntil {
+    final ms = _box.get(_pinLockedUntilKey) as int?;
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
   }
 
-  static String _hashWithSalt(String pin, String salt) =>
-      sha256.convert(utf8.encode('$salt:$pin')).toString();
-
-  static String _generateSalt() {
-    final random = Random.secure();
-    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
-    return base64UrlEncode(bytes);
+  static Future<void> _resetPinFailures() async {
+    await _box.delete(_pinFailuresKey);
+    await _box.delete(_pinLockedUntilKey);
   }
 
   /// A është konfiguruar PIN-i prindëror.
@@ -254,4 +275,24 @@ class FamilyProfileService {
   static String _generateId() =>
       '${DateTime.now().millisecondsSinceEpoch}_'
       '${(DateTime.now().microsecondsSinceEpoch % 9999).toString().padLeft(4, '0')}';
+}
+
+// ─── Rezultati i verifikimit të PIN-it ──────────────────────────────────────
+
+sealed class PinCheckResult {
+  const PinCheckResult();
+}
+
+class PinAccepted extends PinCheckResult {
+  const PinAccepted();
+}
+
+class PinRejected extends PinCheckResult {
+  const PinRejected(this.attemptsLeftBeforeLockout);
+  final int attemptsLeftBeforeLockout;
+}
+
+class PinLockedOut extends PinCheckResult {
+  const PinLockedOut(this.remaining);
+  final Duration remaining;
 }
