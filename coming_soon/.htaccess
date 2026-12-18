@@ -19,7 +19,9 @@ DirectoryIndex index.html
 
   # Vetëm lidhjet e njohura të WordPress-it → faqja kryesore.
   # Çdo shteg tjetër që mungon (p.sh. një imazh) kthen 404 të vërtetë.
-  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|wp-json|xmlrpc\.php|feed|comments|category|tag|author|page|[0-9]{4}/[0-9]{2})(/|$) / [L,R=301]
+  # 302 (i përkohshëm): pas hapjes këto shtigje mund të marrin përmbajtje të re,
+  # ndërsa një 301 do të mbetej në cache-in e shfletuesve.
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|wp-json|xmlrpc\.php|feed|comments|category|tag|author|page|[0-9]{4}/[0-9]{2})(/|$) https://mathlingo.net/ [L,R=302]
 </IfModule>
 
 <IfModule mod_mime.c>
