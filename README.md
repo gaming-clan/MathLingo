@@ -25,6 +25,13 @@ MathLingo is a gamified math learning app built with Flutter, designed for Alban
 
 ---
 
+### Matematikë e Avancuar — Advanced Math
+**Shqip:** Gjashtë module për nivele më të larta: inekuacione (lineare, kuadratike, me vlerë absolute), ekuacione dhe sisteme 2×2, logaritme, limite, derivate (rregulli i fuqisë, i prodhimit dhe i zinxhirit) dhe integrale (primitiva dhe integrale të caktuara). Shprehjet shfaqen me LaTeX (`flutter_math_fork`) dhe çdo përgjigje verifikohet numerikisht nga testet.
+
+**English:** Six higher-level modules: inequalities (linear, quadratic, absolute value), equations and 2×2 systems, logarithms, limits, derivatives (power, product and chain rules) and integrals (antiderivatives and definite integrals). Expressions are typeset with LaTeX (`flutter_math_fork`), and every answer is verified numerically by the test suite.
+
+---
+
 ### Tabelat Matematikore — Math Tables
 **Shqip:** Tabela interaktive operacionesh për të katër operacionet aritmetike. Përdoruesit zgjedhin një numër dhe praktikojnë tabelat e shumëzimit, pjesëtimit, mbledhjes ose zbritjes.
 
@@ -129,7 +136,7 @@ assets/
 - [ ] Autentifikimi i përdoruesit dhe ruajtja e progresit / User authentication and progress persistence
 - [ ] Sistemi i streakave dhe insignieve të shpërblimit / Streak system and reward badges
 - [ ] Tabelë liderësh për konkurrencë në klasë / Leaderboard for classroom competition
-- [ ] Përshtatje me kurrikulën shqiptare (Klasat 6–12) / Albanian curriculum alignment (Grade 6–12)
+- [ ] Përshtatje me kurrikulën shqiptare (nga cikli fillor te gjimnazi) / Albanian curriculum alignment (primary through upper secondary)
 - [ ] Mbështetje offline / Offline support
 
 ---

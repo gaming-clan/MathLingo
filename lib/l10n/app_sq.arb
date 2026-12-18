@@ -389,7 +389,7 @@
   "authSignInSubtitle": "Hyr për të sinkronizuar progresin në pajisje të shumta.",
   "@authSignInSubtitle": {},
 
-  "authSignUpSubtitle": "Rezervo progresin e fëmijëve në cloud.",
+  "authSignUpSubtitle": "Rezervo progresin e profileve në cloud.",
   "@authSignUpSubtitle": {},
 
   "authEmailLabel": "Email-i i prindit",
@@ -544,5 +544,77 @@
   "@accuracyTrend": {},
 
   "noDataYet": "Nis sfidën e parë për të parë progresin këtu.",
-  "@noDataYet": {}
+  "@noDataYet": {},
+
+  "advancedSectionChip": "Matematikë e avancuar",
+  "@advancedSectionChip": {},
+
+  "advancedSectionTitle": "Algjebër dhe analizë",
+  "@advancedSectionTitle": {},
+
+  "advancedSectionDescription": "Inekuacione, sisteme ekuacionesh, logaritme, limite, derivate dhe integrale. Për këdo që do të shkojë përtej bazave.",
+  "@advancedSectionDescription": {},
+
+  "advancedChallengeKicker": "Sfidë e avancuar",
+  "@advancedChallengeKicker": {},
+
+  "advancedTopicInequalities": "Inekuacionet",
+  "@advancedTopicInequalities": {},
+
+  "advancedTopicEquations": "Ekuacione dhe sisteme",
+  "@advancedTopicEquations": {},
+
+  "advancedTopicLogarithms": "Logaritmet",
+  "@advancedTopicLogarithms": {},
+
+  "advancedTopicLimits": "Limitet",
+  "@advancedTopicLimits": {},
+
+  "advancedTopicDerivatives": "Derivatet",
+  "@advancedTopicDerivatives": {},
+
+  "advancedTopicIntegrals": "Integralet",
+  "@advancedTopicIntegrals": {},
+
+  "advancedTaskSolveInequality": "Zgjidh inekuacionin. Cila është bashkësia e zgjidhjeve?",
+  "@advancedTaskSolveInequality": {},
+
+  "advancedTaskSolveSystem": "Zgjidh sistemin e ekuacioneve.",
+  "@advancedTaskSolveSystem": {},
+
+  "advancedTaskSolveEquation": "Zgjidh ekuacionin.",
+  "@advancedTaskSolveEquation": {},
+
+  "advancedTaskEvaluateLog": "Llogarit vlerën e shprehjes.",
+  "@advancedTaskEvaluateLog": {},
+
+  "advancedTaskSolveLogEquation": "Gjej vlerën e x-it.",
+  "@advancedTaskSolveLogEquation": {},
+
+  "advancedTaskEvaluateLimit": "Gjej limitin.",
+  "@advancedTaskEvaluateLimit": {},
+
+  "advancedTaskFindDerivative": "Gjej derivatin.",
+  "@advancedTaskFindDerivative": {},
+
+  "advancedTaskFindAntiderivative": "Gjej integralin e pacaktuar (primitivën).",
+  "@advancedTaskFindAntiderivative": {},
+
+  "advancedTaskEvaluateDefiniteIntegral": "Llogarit integralin e caktuar.",
+  "@advancedTaskEvaluateDefiniteIntegral": {},
+
+  "advancedFeedbackCorrect": "Saktë! 🎯",
+  "@advancedFeedbackCorrect": {},
+
+  "advancedFeedbackRetry": "Provo sërisht!",
+  "@advancedFeedbackRetry": {},
+
+  "advancedScoreLabel": "Pikë: {score}",
+  "@advancedScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  }
 }

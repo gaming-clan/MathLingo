@@ -3,24 +3,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../colors.dart';
 import '../../../core/providers/progress_provider.dart';
+import '../../../models/advanced_question.dart';
 import '../../../models/user_progress.dart';
 import '../../../shared/widgets/glass_panel.dart';
 import '../../../shared/widgets/mascot_frame.dart';
 
-const _moduleColors = <String, Color>{
+final _moduleColors = <String, Color>{
   'Mbledhje': Color(0xFF4CAF50),
   'Zbritje': Color(0xFFF44336),
   'Shumëzim': Color(0xFFFF9800),
   'Pjesëtim': Color(0xFF2196F3),
   'Gjeometri': Color(0xFF00EEFC),
+  'Gjej X-in': Color(0xFFAB47BC),
+  'Fraksionet': Color(0xFFFFD700),
+  for (final topic in AdvancedTopic.values) topic.moduleKey: topic.color,
 };
 
-const _moduleIcons = <String, IconData>{
+final _moduleIcons = <String, IconData>{
   'Mbledhje': Icons.add,
   'Zbritje': Icons.remove,
   'Shumëzim': Icons.close,
   'Pjesëtim': Icons.percent,
   'Gjeometri': Icons.change_history,
+  'Gjej X-in': Icons.search,
+  'Fraksionet': Icons.pie_chart_outline,
+  for (final topic in AdvancedTopic.values) topic.moduleKey: topic.icon,
 };
 
 /// Panel me historinë e 10 sesioneve të fundit (kolona e djathtë landscape).

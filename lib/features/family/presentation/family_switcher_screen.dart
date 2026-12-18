@@ -51,7 +51,7 @@ class _FamilySwitcherScreenState
               children: [
                 Expanded(
                   child: Text(
-                    'Zgjidh profilin ose shto një fëmijë të ri.',
+                    'Zgjidh profilin ose shto një profil të ri.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
@@ -98,7 +98,7 @@ class _FamilySwitcherScreenState
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 icon: const Icon(Icons.person_add),
-                label: const Text('Shto fëmijë të ri'),
+                label: const Text('Shto profil të ri'),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: CosmicColors.secondaryContainer,
                   side: const BorderSide(color: CosmicColors.secondaryContainer),
@@ -418,7 +418,7 @@ class _AddChildFormState extends ConsumerState<_AddChildForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Fëmijë i ri',
+            'Profil i ri',
             style: TextStyle(
               color: CosmicColors.primaryContainer,
               fontSize: 16,

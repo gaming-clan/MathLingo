@@ -38,14 +38,16 @@ MathLingo është një aplikacion edukativ i ndërtuar me Flutter për mësimin 
 - mësimin me sfida të shkurtra,
 - gamification,
 - prezantim vizual të fortë me temë kozmike,
-- ndërveprim të thjeshtë për fëmijë dhe përdorues të rinj.
+- ndërveprim të thjeshtë për përdorues të çdo moshe dhe niveli,
+- përmbajtje nga aritmetika bazë deri te analiza matematikore (limite, derivate, integrale).
 
 ### 3.2 Audienca kryesore
 
 | Audienca | Përshkrimi |
 |---|---|
-| Nxënës të ciklit fillor | Objektivi kryesor i produktit |
-| Nxënës të ciklit të ulët | Përdorues dytësor për ushtrime bazë dhe gjeometri |
+| Nxënës të ciklit fillor | Aritmetikë, tabela, thyesa, gjeometri bazë |
+| Nxënës të ciklit të ulët dhe të mesëm | Algjebër, inekuacione, sisteme, logaritme |
+| Studentë dhe të rritur | Limite, derivate, integrale; rifreskim njohurish |
 | Prindër dhe mësues | Përdorues mbështetës për orientim dhe ndjekje të progresit |
 
 ### 3.3 Parimet e produktit
@@ -300,7 +302,7 @@ Ky seksion përkufizon sjelljen e aprovuar të produktit. Kur implementimi aktua
 - Përdoruesi zgjedh një operacion.
 - Përdoruesi zgjedh një numër baze nga 1 deri 12.
 - Sistemi shfaq 10 rezultate për tabelën e përzgjedhur.
-- Rezultatet duhet të jenë pedagogjikisht të përshtatshme për audiencën kryesore.
+- Rezultatet duhet të jenë pedagogjikisht të përshtatshme për nivelin e modulit.
 
 #### Modaliteti Invers (Sprint 7 A-01/A-02)
 

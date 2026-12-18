@@ -105,7 +105,7 @@ class _ParentReportScreenState extends ConsumerState<ParentReportScreen> {
                                     ),
                               ),
                               Text(
-                                '${family.children.length} fëmijë',
+                                '${family.children.length} ${family.children.length == 1 ? 'profil' : 'profile'}',
                                 style: const TextStyle(
                                   color: CosmicColors.onSurfaceVariant,
                                   fontSize: 13,
@@ -711,7 +711,7 @@ class _EmptyFamilyView extends StatelessWidget {
       height: MediaQuery.sizeOf(context).height * 0.6,
       child: const Center(
         child: Text(
-          'Nuk ka fëmijë të regjistruar.',
+          'Nuk ka profile të regjistruara.',
           style: TextStyle(color: CosmicColors.onSurfaceVariant),
         ),
       ),

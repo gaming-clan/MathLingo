@@ -44,7 +44,7 @@ class AdaptiveScaffold extends StatelessWidget {
       );
     }
 
-    // Gjithmonë extended kur ≥600px — fëmijët 6-10 vjeç kanë nevojë për etiketa.
+    // Gjithmonë extended kur ≥600px — etiketat e dukshme e bëjnë navigimin më të qartë.
     const extended = true;
 
     return Scaffold(

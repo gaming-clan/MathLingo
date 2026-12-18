@@ -160,7 +160,7 @@ class _DeleteAllDataScreenState extends ConsumerState<DeleteAllDataScreen> {
                 children: const [
                   _WipeItem(
                     icon: Icons.people,
-                    label: 'Të gjitha profilet e fëmijëve',
+                    label: 'Të gjitha profilet e nxënësve',
                   ),
                   _WipeItem(
                     icon: Icons.trending_up,

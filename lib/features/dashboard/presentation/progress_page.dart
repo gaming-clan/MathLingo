@@ -4,13 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../colors.dart';
 import '../../../core/providers/progress_provider.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../models/advanced_question.dart';
 import '../../../responsive.dart';
 import '../../../shared/widgets/glass_panel.dart';
 import '../../../shared/widgets/score_card.dart';
 import '../../progress/widgets/module_progress_ring.dart';
 import '../../progress/widgets/session_history_panel.dart';
 
-const _moduleKeys = [
+final _moduleKeys = [
   'Mbledhje',
   'Zbritje',
   'Shumëzim',
@@ -18,9 +19,10 @@ const _moduleKeys = [
   'Gjeometri',
   'Gjej X-in',
   'Fraksionet',
+  for (final topic in AdvancedTopic.values) topic.moduleKey,
 ];
 
-const _moduleColors = [
+final _moduleColors = [
   Color(0xFF4CAF50),
   Color(0xFFF44336),
   Color(0xFFFF9800),
@@ -28,6 +30,7 @@ const _moduleColors = [
   Color(0xFF00EEFC),
   Color(0xFFAB47BC), // vjollcë për Gjej X-in
   Color(0xFFFFD700), // ari për Fraksionet
+  for (final topic in AdvancedTopic.values) topic.color,
 ];
 
 class ProgressPage extends ConsumerWidget {
