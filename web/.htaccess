@@ -1,0 +1,41 @@
+# MathLingo — konfigurim Apache për versionin web (Flutter).
+# Kopjohet automatikisht në build/web nga `flutter build web`.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Ridrejto në HTTPS (çaktivizoje nëse hostingu e bën vetë).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Llojet MIME që disa serverë nuk i njohin.
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/javascript .js .mjs
+  AddType application/manifest+json .webmanifest
+  AddType application/json .json
+  AddType font/otf .otf
+  AddType font/ttf .ttf
+</IfModule>
+
+# Kompresim.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/wasm image/svg+xml font/ttf font/otf
+</IfModule>
+
+# Cache: skedarët që ndryshojnë me çdo version nuk ruhen në cache,
+# asetet e mëdha (canvaskit, fonte, imazhe) ruhen gjatë.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|main\.dart\.js|main\.dart\.wasm|main\.dart\.mjs|version\.json|manifest\.json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg|ttf|otf|woff2?|wasm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

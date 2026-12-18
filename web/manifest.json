@@ -1,11 +1,11 @@
 {
-    "name": "mathlingo",
-    "short_name": "mathlingo",
+    "name": "MathLingo",
+    "short_name": "MathLingo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#101126",
     "theme_color": "#BC13FE",
-    "description": "A new Flutter project.",
+    "description": "Mëso matematikën në shqip me sfida interaktive.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

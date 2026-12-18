@@ -278,7 +278,13 @@ class _TexAnswerButton extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Math.tex(
             tex,
-            textStyle: TextStyle(fontSize: 22, color: color),
+            // Pesha normale: përndryshe stili bold i butonit e kthen
+            // x-in në shkronjë të drejtë (\mathbf) në vend të italikut.
+            textStyle: TextStyle(
+              fontSize: 22,
+              color: color,
+              fontWeight: FontWeight.normal,
+            ),
           ),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -118,6 +119,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _startGamifyExercise() {
+    // OCR me ML Kit funksionon vetëm në Android/iOS.
+    if (kIsWeb) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Leximi i ushtrimeve nga fotoja është i disponueshëm vetëm '
+            'në aplikacionin për Android dhe iOS.',
+          ),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const GamifyExerciseScreen()),
     );
@@ -242,7 +256,7 @@ class _DashboardPage extends StatelessWidget {
           const SizedBox(height: 20),
           _AdvancedMathCard(onStart: onStartAdvancedChallenge),
           const SizedBox(height: 20),
-          _GamifyCard(onStart: onStartGamifyExercise),
+          if (!kIsWeb) _GamifyCard(onStart: onStartGamifyExercise),
           const SizedBox(height: 24),
           const _ProgressModuleCard(),
         ],
@@ -307,7 +321,7 @@ class _DashboardPage extends StatelessWidget {
                 const SizedBox(height: 20),
                 _AdvancedMathCard(onStart: onStartAdvancedChallenge),
                 const SizedBox(height: 20),
-                _GamifyCard(onStart: onStartGamifyExercise),
+                if (!kIsWeb) _GamifyCard(onStart: onStartGamifyExercise),
               ],
             ),
           ),
