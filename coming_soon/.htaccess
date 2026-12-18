@@ -1,0 +1,46 @@
+# MathLingo — faqja "Së shpejti" (Apache).
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS. Pas një proxy që përfundon TLS-in (p.sh. Cloudflare), %{HTTPS}
+  # është "off" edhe kur shfletuesi përdor HTTPS, prandaj kontrollohet edhe
+  # X-Forwarded-Proto, që të mos krijohet cikël ridrejtimesh.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://mathlingo.net%{REQUEST_URI} [L,R=301]
+
+  # Pa "www".
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://mathlingo.net%{REQUEST_URI} [L,R=301]
+
+  # Vetëm lidhjet e njohura të WordPress-it → faqja kryesore.
+  # Çdo shteg tjetër që mungon (p.sh. një imazh) kthen 404 të vërtetë.
+  # 302 (i përkohshëm): pas hapjes këto shtigje mund të marrin përmbajtje të re,
+  # ndërsa një 301 do të mbetej në cache-in e shfletuesve.
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|wp-json|xmlrpc\.php|feed|comments|category|tag|author|page|[0-9]{4}/[0-9]{2})(/|$) https://mathlingo.net/ [L,R=302]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
