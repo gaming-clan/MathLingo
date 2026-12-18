@@ -205,7 +205,7 @@ class _SetParentPinDialogState extends State<SetParentPinDialog> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'PIN-i mbron veprimet administrative (shto ose fshi fëmijë).',
+            'PIN-i mbron veprimet administrative (shto ose fshi profile).',
             style: TextStyle(color: CosmicColors.onSurfaceVariant),
           ),
           const SizedBox(height: 16),

@@ -34,7 +34,7 @@ class _FamilySetupScreenState extends ConsumerState<FamilySetupScreen> {
   Future<void> _submit() async {
     final name = _controller.text.trim();
     if (name.isEmpty) {
-      setState(() => _error = 'Shkruaj pseudonimin e fëmijës.');
+      setState(() => _error = 'Shkruaj pseudonimin e profilit.');
       return;
     }
     if (name.length > 20) {
@@ -83,7 +83,7 @@ class _FamilySetupScreenState extends ConsumerState<FamilySetupScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Si ta quajmë astronautin e vogël? (pseudonim, jo emër real)',
+              'Si ta quajmë këtë astronaut? (pseudonim, jo emër real)',
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium

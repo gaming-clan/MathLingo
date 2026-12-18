@@ -43,9 +43,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   body:
                       'MathLingo ruan vetëm të dhënat e nevojshme për të '
                       'personalizuar përvojën mësimore:\n\n'
-                      '• Pseudonimet e fëmijëve (jo emra realë)\n'
+                      '• Pseudonimet e profileve (jo emra realë)\n'
                       '• Pikët, saktësia dhe historia e moduleve mësimore\n'
-                      '• PIN-i prindëror (ruhet vetëm lokalisht)\n'
+                      '• PIN-i i administratorit (ruhet vetëm lokalisht)\n'
                       '• Tabela e zgjedhura dhe preferencat e mënyrës së luajtjes',
                 ),
                 const _PolicyBlock(
@@ -59,8 +59,8 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   heading: 'Statusi aktual i sinkronizimit',
                   body: hasConsent
                       ? 'Sinkronizimi cloud është aktiv sipas pëlqimit tuaj '
-                          'prindëror të dhënë më ${_formatConsentDate(consent.grantedAt)}. '
-                          'Pseudonimet, progresi dhe statistikat e fëmijëve dërgohen '
+                          'të dhënë më ${_formatConsentDate(consent.grantedAt)}. '
+                          'Pseudonimet, progresi dhe statistikat e profileve dërgohen '
                       'të enkriptuara në Supabase për sinkronizim ndërmjet pajisjeve. '
                       'Mund ta ndaloni nga Cilësimet pa fshirë të dhënat lokale.'
                       : 'Sinkronizimi cloud nuk është aktiv. Në këtë gjendje, '
@@ -71,7 +71,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   const _PolicyBlock(
                     heading: 'Kur aktivizohet cloud',
                     body:
-                        'Kur prindi aktivizon sinkronizimin cloud, ruhen vetëm '
+                        'Kur aktivizoni sinkronizimin cloud, ruhen vetëm '
                         'pseudonimet, progresi, pikët dhe statistikat e moduleve. '
                         'Asnjë emër real, foto apo informacion i ndjeshëm nuk '
                         'kërkohet për këtë funksion.',
@@ -81,7 +81,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   body: hasConsent
                       ? 'Në modalitetin lokal, qasja mbetet vetëm në pajisjen tuaj. '
                           'Kur cloud është aktiv, qasja te të dhënat e sinkronizuara '
-                          'kufizohet te llogaria juaj prindërore.'
+                          'kufizohet te llogaria juaj.'
                       : 'Vetëm familja juaj lokale ka akses te këto të dhëna në '
                           'pajisje. Nuk ka qasje cloud pa pëlqim të ruajtur.',
                 ),
@@ -107,12 +107,13 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       'për transferim ose arkivim sipas dëshirës tuaj.',
                 ),
                 const _PolicyBlock(
-                  heading: 'Të drejtat e fëmijëve',
+                  heading: 'Të drejtat tuaja',
                   body:
-                      'Si prind ose kujdestar ligjor, keni të drejtë të '
-                      'aksesoni, ndryshoni ose fshini çdo të dhënë të fëmijëve '
-                      'tuaj në çdo kohë. Asnjë e dhënë nuk ndahet me palë të '
-                      'treta pa pëlqimin tuaj eksplicit.',
+                      'Si mbajtës i llogarisë (ose prind/kujdestar ligjor për '
+                      'përdoruesit e mitur), keni të drejtë të aksesoni, '
+                      'ndryshoni ose fshini çdo të dhënë të profileve në çdo '
+                      'kohë. Asnjë e dhënë nuk ndahet me palë të treta pa '
+                      'pëlqimin tuaj eksplicit.',
                 ),
                 const _PolicyBlock(
                   heading: 'Kontakti',

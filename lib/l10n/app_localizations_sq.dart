@@ -483,7 +483,7 @@ class AppLocalizationsSq extends AppLocalizations {
       'Hyr për të sinkronizuar progresin në pajisje të shumta.';
 
   @override
-  String get authSignUpSubtitle => 'Rezervo progresin e fëmijëve në cloud.';
+  String get authSignUpSubtitle => 'Rezervo progresin e profileve në cloud.';
 
   @override
   String get authEmailLabel => 'Email-i i prindit';
@@ -643,4 +643,76 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String get noDataYet => 'Nis sfidën e parë për të parë progresin këtu.';
+
+  @override
+  String get advancedSectionChip => 'Matematikë e avancuar';
+
+  @override
+  String get advancedSectionTitle => 'Algjebër dhe analizë';
+
+  @override
+  String get advancedSectionDescription =>
+      'Inekuacione, sisteme ekuacionesh, logaritme, limite, derivate dhe integrale. Për këdo që do të shkojë përtej bazave.';
+
+  @override
+  String get advancedChallengeKicker => 'Sfidë e avancuar';
+
+  @override
+  String get advancedTopicInequalities => 'Inekuacionet';
+
+  @override
+  String get advancedTopicEquations => 'Ekuacione dhe sisteme';
+
+  @override
+  String get advancedTopicLogarithms => 'Logaritmet';
+
+  @override
+  String get advancedTopicLimits => 'Limitet';
+
+  @override
+  String get advancedTopicDerivatives => 'Derivatet';
+
+  @override
+  String get advancedTopicIntegrals => 'Integralet';
+
+  @override
+  String get advancedTaskSolveInequality =>
+      'Zgjidh inekuacionin. Cila është bashkësia e zgjidhjeve?';
+
+  @override
+  String get advancedTaskSolveSystem => 'Zgjidh sistemin e ekuacioneve.';
+
+  @override
+  String get advancedTaskSolveEquation => 'Zgjidh ekuacionin.';
+
+  @override
+  String get advancedTaskEvaluateLog => 'Llogarit vlerën e shprehjes.';
+
+  @override
+  String get advancedTaskSolveLogEquation => 'Gjej vlerën e x-it.';
+
+  @override
+  String get advancedTaskEvaluateLimit => 'Gjej limitin.';
+
+  @override
+  String get advancedTaskFindDerivative => 'Gjej derivatin.';
+
+  @override
+  String get advancedTaskFindAntiderivative =>
+      'Gjej integralin e pacaktuar (primitivën).';
+
+  @override
+  String get advancedTaskEvaluateDefiniteIntegral =>
+      'Llogarit integralin e caktuar.';
+
+  @override
+  String get advancedFeedbackCorrect => 'Saktë! 🎯';
+
+  @override
+  String get advancedFeedbackRetry => 'Provo sërisht!';
+
+  @override
+  String advancedScoreLabel(int score) {
+    return 'Pikë: $score';
+  }
 }

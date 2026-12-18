@@ -9,9 +9,9 @@
 > Kopjo këtë direkt në Play Console → "Short description"
 
 ```
-Mëso matematikën me lojëra! Tabela, sfida & arritje për fëmijë.
+Matematikë me lojëra: nga tabelat te derivatet, integralet & limitet.
 ```
-*64 karaktere ✅*
+*69 karaktere ✅*
 
 ---
 
@@ -19,24 +19,27 @@ Mëso matematikën me lojëra! Tabela, sfida & arritje për fëmijë.
 > Kopjo këtë direkt në Play Console → "Full description"
 
 ```
-MathLingo është aplikacioni matematik plotësisht në shqip për fëmijë të moshës 6–12 vjeç. Me sfida interaktive, tabelat e shumëzimit dhe sistemin e arritjeve, fëmijët mësohen matematikën duke u argëtuar.
+MathLingo është aplikacioni matematik plotësisht në shqip për nxënës, studentë dhe të rritur. Nga tabelat e shumëzimit deri te derivatet dhe integralet, mëso matematikën duke u argëtuar me sfida interaktive dhe sistemin e arritjeve.
 
 ✨ ÇFARË OFRON MATHLINGO?
 
 📊 Sfida Matematike Adaptive
-Sfidat përshtaten automatikisht me nivelin e fëmijës — fillestar, i mesëm ose i avancuar. DifficultyEngine i veçantë ndjek progresin dhe rregullon vështirësinë pas çdo sesioni.
+Sfidat përshtaten automatikisht me nivelin tënd — fillestar, i mesëm ose i avancuar. DifficultyEngine i veçantë ndjek progresin dhe rregullon vështirësinë pas çdo sesioni.
 
 🔢 Tabelat e Shumëzimit & Mbledhjes
-Tabela interaktive me modalitet klasik dhe invers. Fëmija mëson si shumëzimin ashtu edhe logjikën e kundërt (? × 4 = 20).
+Tabela interaktive me modalitet klasik dhe invers. Mëso si shumëzimin ashtu edhe logjikën e kundërt (? × 4 = 20).
 
 📐 Gjeometri Vizuale
 5 forma gjeometrike me llogaritje sipërfaqeje dhe perimetri, vizualizim i animuar dhe udhëzime hap-pas-hapi.
 
 🔍 Gjej X-in (Algjebrë Bazë)
-Sfida "Gjej X-in" i mëson fëmijët mendimin invers dhe bazat e algjebrës në mënyrë vizuale.
+Sfida "Gjej X-in" stërvit mendimin invers dhe bazat e algjebrës në mënyrë vizuale.
 
 🍕 Fraksionet Vizuale
 Mëso thyesat me grafikë pie dhe bar — ½, ⅓, ¼, ¾ dhe shumë të tjera.
+
+🧮 Matematikë e Avancuar
+Inekuacione (lineare, kuadratike, me vlerë absolute), sisteme ekuacionesh, ekuacione të fuqisë së dytë dhe eksponenciale, logaritme, limite, derivate (rregulli i fuqisë, i prodhimit dhe i zinxhirit) dhe integrale (primitiva dhe integrale të caktuara), me shënim matematikor të saktë.
 
 📷 OCR & Matematika Fotografike (Gamify)
 Nxirr çdo ekuacion nga një foto! Motori ML Kit lexon tekstin e shtypur dhe e zgjidh automatikisht.
@@ -44,28 +47,28 @@ Nxirr çdo ekuacion nga një foto! Motori ML Kit lexon tekstin e shtypur dhe e z
 🏆 Sistemi i Arritjeve
 Mbi 20 badge unike — nga "Fillestar Energjik" deri te "Mjeshtri i Gjeometrisë". Njoftim me animacion kur shkyçet badge i ri.
 
-👨‍👩‍👧 Profila Familjare
-Krijo profila të shumëfishta fëmijësh me avatar emoji dhe kaloni mes tyre me PIN prindi. Secili fëmijë ka progresin e vet të pavarur.
+👨‍👩‍👧 Profila të Shumëfishta
+Krijo disa profile me avatar emoji dhe kaloni mes tyre me PIN administratori. Secili profil ka progresin e vet të pavarur.
 
-📈 Raportet e Prindërve
-Shiko grafikët e javës — pikët dhe saktësinë — për çdo fëmijë. Auto-sinkronizim me cloud pas çdo sesioni të përfunduar.
+📈 Raportet e Progresit
+Shiko grafikët e javës — pikët dhe saktësinë — për çdo profil. Auto-sinkronizim me cloud pas çdo sesioni të përfunduar.
 
 ☁️ Cloud Sync Optional
-Ruaj progresin në cloud me Firebase. Opt-in — privatësia jote, zgjedhja jote. GDPR Art. 17 i zbatuar.
+Ruaj progresin në cloud me Supabase. Opt-in — privatësia jote, zgjedhja jote. GDPR Art. 17 i zbatuar.
 
 🔒 Privatësia & Siguria
-• PIN mbrojtje për prindërit
+• PIN mbrojtje për veprimet administrative
 • Pa reklama, pa blerje brenda aplikacionit
 • Fshirje e plotë e të dhënave me një klik
 • Politika e privatësisë e plotë brenda aplikacionit
-• Zbatim i GDPR për fëmijë
+• Zbatim i GDPR, përfshirë pëlqimin prindëror për përdoruesit e mitur
 
 🎵 Audio & Haptik
 Reagim i menjëhershëm zanor dhe haptik — i konfigurueshëm nga cilësimet.
 
 ---
 
-MathLingo u ndërtua me dashuri për fëmijët shqipfolës. Çdo ekran, çdo string dhe çdo sfidë është hartuar posaçërisht në gjuhën shqipe.
+MathLingo u ndërtua me dashuri për nxënësit shqipfolës të çdo moshe. Çdo ekran, çdo string dhe çdo sfidë është hartuar posaçërisht në gjuhën shqipe.
 ```
 *~2 100 karaktere ✅*
 
@@ -75,11 +78,12 @@ MathLingo u ndërtua me dashuri për fëmijët shqipfolës. Çdo ekran, çdo str
 **Education** → Subcategory: **Learning**
 
 ## Grupi i Moshës (Target Audience)
-- Fëmijë: 6–12 vjeç (kryesor)
-- Prindër & mësues (dytësor)
+- Nxënës të shkollës fillore, 9-vjeçare dhe të mesme
+- Studentë dhe të rritur që mësojnë ose rifreskojnë matematikën
+- Prindër & mësues (monitorim progresi)
 
 ## Tags / Keywords
-`matematika`, `lojëra edukative`, `tabelat`, `shqip`, `fëmijë`, `sfida matematike`, `mbledhje zbritje`, `shumëzim`, `algjebrë bazë`, `fraksione`
+`matematika`, `lojëra edukative`, `tabelat`, `shqip`, `derivate`, `integrale`, `logaritme`, `sfida matematike`, `mbledhje zbritje`, `shumëzim`, `algjebrë bazë`, `fraksione`
 
 ---
 
@@ -90,7 +94,7 @@ MathLingo u ndërtua me dashuri për fëmijët shqipfolës. Çdo ekran, çdo str
 | Seks/Nudizëm? | Jo |
 | Gjuhë e papërshtatshme? | Jo |
 | Blerje brenda aplikacionit? | Jo |
-| Ndarje e të dhënave personale? | Po — Firebase Auth (email prindi) + Firestore (progres anonimizuar per fëmijë) |
+| Ndarje e të dhënave personale? | Po — Supabase Auth (email i mbajtësit të llogarisë) + Supabase (progres i anonimizuar për profil) |
 | Ndërveprim me strangers? | Jo — platformë vetëm familjare |
 
 **Rating i pritur: Të gjitha moshat (E) / PEGI 3**
@@ -102,14 +106,14 @@ MathLingo u ndërtua me dashuri për fëmijët shqipfolës. Çdo ekran, çdo str
 ### Të dhënat e mbledhura:
 | Lloji | Specifika | Arsyeja |
 |---|---|---|
-| Llogaria | Email adresë prindi | Firebase Auth — opt-in cloud sync |
-| Aktiviteti i aplikacionit | Pikët, saktësia, sesionet | Raportet prindërore — opt-in |
+| Llogaria | Email i mbajtësit të llogarisë | Supabase Auth — opt-in cloud sync |
+| Aktiviteti i aplikacionit | Pikët, saktësia, sesionet | Raportet e progresit — opt-in |
 
 ### Praktikat e sigurisë:
 - ✅ Të dhënat kriptohen gjatë transmetimit (HTTPS/TLS)
 - ✅ Të dhënat mund të fshihen nga përdoruesi (`DeleteAllDataScreen`)
 - ✅ Nuk shiten të dhëna tek palë të treta
-- ✅ Nuk ka të dhëna sensitive për fëmijë — vetëm progres anonimizuar (pikë/saktësi)
+- ✅ Nuk mblidhen të dhëna sensitive — vetëm progres i anonimizuar (pikë/saktësi)
 
 ---
 
@@ -159,7 +163,7 @@ MathLingo u ndërtua me dashuri për fëmijët shqipfolës. Çdo ekran, çdo str
 - [ ] B-02: `fvm flutter build appbundle --release` — verifiko AAB
 - [ ] B-03: Content Rating Questionnaire në Play Console
 - [ ] B-04: Data Safety Form në Play Console
-- [ ] B-05: Target Audience — "Children and Families" me PIN-verifikimi prindi
+- [ ] B-05: Target Audience — të gjitha moshat; nëse zgjidhen grupmosha nën 13 vjeç, zbato kërkesat e programit Families (pëlqim prindëror + PIN)
 
 ### Track C — QA Final
 - [ ] C-01: Smoke test mbi pajisje fizike Android — onboarding → sfidë → arritje → cloud sync

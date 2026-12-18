@@ -888,7 +888,7 @@ abstract class AppLocalizations {
   /// No description provided for @authSignUpSubtitle.
   ///
   /// In sq, this message translates to:
-  /// **'Rezervo progresin e fëmijëve në cloud.'**
+  /// **'Rezervo progresin e profileve në cloud.'**
   String get authSignUpSubtitle;
 
   /// No description provided for @authEmailLabel.
@@ -1190,6 +1190,138 @@ abstract class AppLocalizations {
   /// In sq, this message translates to:
   /// **'Nis sfidën e parë për të parë progresin këtu.'**
   String get noDataYet;
+
+  /// No description provided for @advancedSectionChip.
+  ///
+  /// In sq, this message translates to:
+  /// **'Matematikë e avancuar'**
+  String get advancedSectionChip;
+
+  /// No description provided for @advancedSectionTitle.
+  ///
+  /// In sq, this message translates to:
+  /// **'Algjebër dhe analizë'**
+  String get advancedSectionTitle;
+
+  /// No description provided for @advancedSectionDescription.
+  ///
+  /// In sq, this message translates to:
+  /// **'Inekuacione, sisteme ekuacionesh, logaritme, limite, derivate dhe integrale. Për këdo që do të shkojë përtej bazave.'**
+  String get advancedSectionDescription;
+
+  /// No description provided for @advancedChallengeKicker.
+  ///
+  /// In sq, this message translates to:
+  /// **'Sfidë e avancuar'**
+  String get advancedChallengeKicker;
+
+  /// No description provided for @advancedTopicInequalities.
+  ///
+  /// In sq, this message translates to:
+  /// **'Inekuacionet'**
+  String get advancedTopicInequalities;
+
+  /// No description provided for @advancedTopicEquations.
+  ///
+  /// In sq, this message translates to:
+  /// **'Ekuacione dhe sisteme'**
+  String get advancedTopicEquations;
+
+  /// No description provided for @advancedTopicLogarithms.
+  ///
+  /// In sq, this message translates to:
+  /// **'Logaritmet'**
+  String get advancedTopicLogarithms;
+
+  /// No description provided for @advancedTopicLimits.
+  ///
+  /// In sq, this message translates to:
+  /// **'Limitet'**
+  String get advancedTopicLimits;
+
+  /// No description provided for @advancedTopicDerivatives.
+  ///
+  /// In sq, this message translates to:
+  /// **'Derivatet'**
+  String get advancedTopicDerivatives;
+
+  /// No description provided for @advancedTopicIntegrals.
+  ///
+  /// In sq, this message translates to:
+  /// **'Integralet'**
+  String get advancedTopicIntegrals;
+
+  /// No description provided for @advancedTaskSolveInequality.
+  ///
+  /// In sq, this message translates to:
+  /// **'Zgjidh inekuacionin. Cila është bashkësia e zgjidhjeve?'**
+  String get advancedTaskSolveInequality;
+
+  /// No description provided for @advancedTaskSolveSystem.
+  ///
+  /// In sq, this message translates to:
+  /// **'Zgjidh sistemin e ekuacioneve.'**
+  String get advancedTaskSolveSystem;
+
+  /// No description provided for @advancedTaskSolveEquation.
+  ///
+  /// In sq, this message translates to:
+  /// **'Zgjidh ekuacionin.'**
+  String get advancedTaskSolveEquation;
+
+  /// No description provided for @advancedTaskEvaluateLog.
+  ///
+  /// In sq, this message translates to:
+  /// **'Llogarit vlerën e shprehjes.'**
+  String get advancedTaskEvaluateLog;
+
+  /// No description provided for @advancedTaskSolveLogEquation.
+  ///
+  /// In sq, this message translates to:
+  /// **'Gjej vlerën e x-it.'**
+  String get advancedTaskSolveLogEquation;
+
+  /// No description provided for @advancedTaskEvaluateLimit.
+  ///
+  /// In sq, this message translates to:
+  /// **'Gjej limitin.'**
+  String get advancedTaskEvaluateLimit;
+
+  /// No description provided for @advancedTaskFindDerivative.
+  ///
+  /// In sq, this message translates to:
+  /// **'Gjej derivatin.'**
+  String get advancedTaskFindDerivative;
+
+  /// No description provided for @advancedTaskFindAntiderivative.
+  ///
+  /// In sq, this message translates to:
+  /// **'Gjej integralin e pacaktuar (primitivën).'**
+  String get advancedTaskFindAntiderivative;
+
+  /// No description provided for @advancedTaskEvaluateDefiniteIntegral.
+  ///
+  /// In sq, this message translates to:
+  /// **'Llogarit integralin e caktuar.'**
+  String get advancedTaskEvaluateDefiniteIntegral;
+
+  /// No description provided for @advancedFeedbackCorrect.
+  ///
+  /// In sq, this message translates to:
+  /// **'Saktë! 🎯'**
+  String get advancedFeedbackCorrect;
+
+  /// No description provided for @advancedFeedbackRetry.
+  ///
+  /// In sq, this message translates to:
+  /// **'Provo sërisht!'**
+  String get advancedFeedbackRetry;
+
+  /// No description provided for @advancedScoreLabel.
+  ///
+  /// In sq, this message translates to:
+  /// **'Pikë: {score}'**
+  String advancedScoreLabel(int score);
 }
 
 class _AppLocalizationsDelegate

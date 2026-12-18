@@ -38,11 +38,12 @@
 
 ### 1.2 Audienca e Synuar
 
-| Segmenti | Mosha | Niveli |
-|---|---|---|
-| Nxënës fillorë | 6–10 vjeç | Matematikë bazë (operacionet aritmetike) |
-| Nxënës të mesëm të ulët | 10–14 vjeç | Gjeometri hapësinore dhe algjebër bazë |
-| Mësues dhe prindër | 25–50 vjeç | Monitorim progresi |
+| Segmenti | Niveli |
+|---|---|
+| Nxënës të shkollës fillore | Aritmetikë, tabela, thyesa, gjeometri bazë |
+| Nxënës të shkollës 9-vjeçare dhe të mesme | Algjebër, inekuacione, sisteme ekuacionesh, logaritme |
+| Studentë dhe të rritur | Limite, derivate, integrale; rifreskim njohurish |
+| Mësues dhe prindër | Monitorim progresi |
 
 ### 1.3 Gjuha dhe Lokalizimi
 

@@ -5,6 +5,7 @@ import '../../../colors.dart';
 import '../../../core/providers/progress_provider.dart';
 import '../../../gamify_exercise.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../models/advanced_question.dart';
 import '../../../models/operation.dart';
 import '../../../responsive.dart';
 import '../../../shared/navigation/adaptive_scaffold.dart';
@@ -15,6 +16,7 @@ import '../../../shared/widgets/glass_panel.dart';
 import '../../../shared/widgets/mascot_frame.dart';
 import '../../../shared/widgets/skeleton_card.dart';
 import '../../../simple_tables.dart';
+import '../../advanced/presentation/advanced_challenge_screen.dart';
 import '../../challenges/presentation/challenge_screen.dart';
 import '../../geometry/presentation/geometry_challenge_screen.dart';
 import '../../fraction/presentation/fraction_challenge_screen.dart';
@@ -77,6 +79,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onStartGamifyExercise: _startGamifyExercise,
           onStartMissingXChallenge: _startMissingXChallenge,
           onStartFractionChallenge: _startFractionChallenge,
+          onStartAdvancedChallenge: _startAdvancedChallenge,
           onBadgesPressed: _onBadgesPressed,
           onLeaderboardPressed: _onLeaderboardPressed,
         );
@@ -93,6 +96,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           onStartGamifyExercise: _startGamifyExercise,
           onStartMissingXChallenge: _startMissingXChallenge,
           onStartFractionChallenge: _startFractionChallenge,
+          onStartAdvancedChallenge: _startAdvancedChallenge,
           onBadgesPressed: _onBadgesPressed,
           onLeaderboardPressed: _onLeaderboardPressed,
         );
@@ -127,6 +131,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  void _startAdvancedChallenge(AdvancedTopic topic) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AdvancedChallengeScreen(topic: topic),
+      ),
+    );
+  }
+
   void _startFractionChallenge() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -156,6 +168,7 @@ class _DashboardPage extends StatelessWidget {
     required this.onStartGamifyExercise,
     required this.onStartMissingXChallenge,
     required this.onStartFractionChallenge,
+    required this.onStartAdvancedChallenge,
     required this.onBadgesPressed,
     required this.onLeaderboardPressed,
   });
@@ -165,6 +178,7 @@ class _DashboardPage extends StatelessWidget {
   final VoidCallback onStartGamifyExercise;
   final VoidCallback onStartMissingXChallenge;
   final VoidCallback onStartFractionChallenge;
+  final ValueChanged<AdvancedTopic> onStartAdvancedChallenge;
   final VoidCallback onBadgesPressed;
   final VoidCallback onLeaderboardPressed;
 
@@ -225,6 +239,8 @@ class _DashboardPage extends StatelessWidget {
           _MissingXCard(onStart: onStartMissingXChallenge),
           const SizedBox(height: 20),
           _FractionsCard(onStart: onStartFractionChallenge),
+          const SizedBox(height: 20),
+          _AdvancedMathCard(onStart: onStartAdvancedChallenge),
           const SizedBox(height: 20),
           _GamifyCard(onStart: onStartGamifyExercise),
           const SizedBox(height: 24),
@@ -288,6 +304,8 @@ class _DashboardPage extends StatelessWidget {
                 _MissingXCard(onStart: onStartMissingXChallenge),
                 const SizedBox(height: 20),
                 _FractionsCard(onStart: onStartFractionChallenge),
+                const SizedBox(height: 20),
+                _AdvancedMathCard(onStart: onStartAdvancedChallenge),
                 const SizedBox(height: 20),
                 _GamifyCard(onStart: onStartGamifyExercise),
               ],
@@ -437,6 +455,60 @@ class _MissingXCard extends StatelessWidget {
             label: 'Fillo sfidën',
             icon: Icons.arrow_forward,
             onPressed: onStart,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AdvancedMathCard extends StatelessWidget {
+  const _AdvancedMathCard({required this.onStart});
+
+  final ValueChanged<AdvancedTopic> onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return GlassPanel(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _NeonChip(
+            icon: Icons.functions,
+            label: l10n.advancedSectionChip,
+            color: CosmicColors.tertiary,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l10n.advancedSectionTitle,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.advancedSectionDescription,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final topic in AdvancedTopic.values)
+                ActionChip(
+                  key: ValueKey('advanced-topic-${topic.name}'),
+                  avatar: Icon(topic.icon, size: 18, color: topic.color),
+                  label: Text(topic.title(l10n)),
+                  labelStyle: const TextStyle(
+                    color: CosmicColors.onSurface,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  backgroundColor: topic.color.withValues(alpha: 0.12),
+                  side: BorderSide(color: topic.color.withValues(alpha: 0.6)),
+                  onPressed: () => onStart(topic),
+                ),
+            ],
           ),
         ],
       ),

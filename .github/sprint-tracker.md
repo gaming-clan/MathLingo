@@ -283,7 +283,7 @@ Finalizimi i të gjitha aseteve dhe konfiguracioneve të nevojshme për publikim
 ### Track B — Konfigurimi Teknik Final
 - [x] **B-01:** `pubspec.yaml`: `version: 2.0.0+1` ✅
 - [x] **B-02:** `fvm flutter build appbundle --release` — AAB `build/app/outputs/bundle/release/app-release.aab` (61.9MB) ✅
-- [ ] **B-03:** Content Rating Questionnaire — kategori: Edukative / Fëmijë 6-12 vjeç.
+- [ ] **B-03:** Content Rating Questionnaire — kategori: Edukative / Të gjitha moshat.
 - [ ] **B-04:** Data Safety Form — deklarim `firebase_auth`, `cloud_firestore`, `image_picker`; opt-in, të dhëna familjare.
 - [ ] **B-05:** Target Audience — "Children and Families" me verifikim prindi (PIN) të dokumentuar.
 

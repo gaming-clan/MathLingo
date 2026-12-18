@@ -10,7 +10,7 @@ import '../../../shared/widgets/glass_panel.dart';
 
 /// G-04 — Klasifikimi familjar.
 ///
-/// Rendit fëmijët e familjes sipas pikëve totale.
+/// Rendit profilet e familjes sipas pikëve totale.
 /// Nuk kërkon cloud — përdor të dhënat lokale nga [FamilyProfile].
 class LeaderboardScreen extends ConsumerWidget {
   const LeaderboardScreen({super.key});
@@ -53,7 +53,7 @@ class LeaderboardScreen extends ConsumerWidget {
                 child: Padding(
                   padding: EdgeInsets.all(40),
                   child: Text(
-                    'Nuk ka fëmijë të regjistruar ende.',
+                    'Nuk ka profile të regjistruara ende.',
                     style: TextStyle(color: CosmicColors.onSurfaceVariant),
                   ),
                 ),

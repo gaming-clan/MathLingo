@@ -67,8 +67,9 @@ class _ConsentFlowScreenState extends State<ConsentFlowScreen> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Sinkronizimi në cloud ju lejon të qaseni te progresi i fëmijëve '
-              'tuaj nga çdo pajisje. Kjo kërkon pëlqimin tuaj si prind.',
+              'Sinkronizimi në cloud ju lejon të qaseni te progresi i profileve '
+              'tuaja nga çdo pajisje. Kjo kërkon pëlqimin e mbajtësit të '
+              'llogarisë (prindit ose kujdestarit për përdoruesit e mitur).',
               style: TextStyle(color: CosmicColors.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
@@ -88,7 +89,7 @@ class _ConsentFlowScreenState extends State<ConsentFlowScreen> {
                     title: 'Siguria',
                     body:
                         'Të dhënat kodohen gjatë transmetimit. '
-                        'Vetëm llogaria juaj e prindit ka qasje.',
+                        'Vetëm llogaria juaj ka qasje.',
                   ),
                   _ConsentInfo(
                     icon: Icons.delete_outline,
@@ -111,7 +112,7 @@ class _ConsentFlowScreenState extends State<ConsentFlowScreen> {
                     onChanged: (v) =>
                         setState(() => _isParent = v ?? false),
                     title: const Text(
-                      'Jam prind ose kujdestar ligjor i fëmijës',
+                      'Jam mbajtësi i llogarisë, ose prindi/kujdestari ligjor i përdoruesve të mitur',
                       style: TextStyle(
                         color: CosmicColors.onSurface,
                         fontSize: 14,
@@ -201,7 +202,7 @@ class _ConsentInfo extends StatelessWidget {
 // P-07 — Age Verification Gate
 // ---------------------------------------------------------------------------
 
-/// Pengesë për fëmijët që tentojnë të aksesojnë funksione prindërore.
+/// Pengesë për përdoruesit që tentojnë të aksesojnë funksione administrative.
 ///
 /// Thirret kur dikush tenton të hapë regjistrim cloud pa konfigurim prindëror.
 class AgeVerificationGate {
@@ -214,12 +215,12 @@ class AgeVerificationGate {
       builder: (ctx) => AlertDialog(
         backgroundColor: CosmicColors.surface,
         title: const Text(
-          'Kërkohet prindi',
+          'Kërkohet mbajtësi i llogarisë',
           style: TextStyle(color: CosmicColors.onSurface),
         ),
         content: const Text(
-          'Ky seksion kërkon konfigurim nga prindi ose kujdestari ligjor.\n\n'
-          'Lëre prindin tënd ta konfigurojë këtë funksion.',
+          'Ky seksion kërkon konfigurim nga mbajtësi i llogarisë '
+          '(prindi ose kujdestari ligjor për përdoruesit e mitur).',
           style: TextStyle(color: CosmicColors.onSurfaceVariant),
         ),
         actions: [
