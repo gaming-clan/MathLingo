@@ -1,0 +1,5 @@
+// Shkarkon një skedar teksti në shfletues (vetëm web).
+//
+// Në platformat e tjera hedh [UnsupportedError]; atje përdoret Share Sheet.
+export 'text_file_download_stub.dart'
+    if (dart.library.js_interop) 'text_file_download_web.dart';

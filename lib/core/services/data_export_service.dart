@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../models/child_profile.dart';
 import '../services/family_profile_service.dart';
+import '../../shared/utils/download/text_file_download.dart';
 import '../../shared/utils/user_progress_storage.dart';
 
 /// P-03 — Eksporti i të dhënave sipas GDPR Neni 20 (portabilitet).
@@ -23,12 +25,23 @@ class DataExportService {
       final jsonString =
           const JsonEncoder.withIndent('  ').convert(json);
 
-      // Shkruaj në direktorinë e temp-it
-      final tmpDir = await getTemporaryDirectory();
       final dateStr = DateTime.now()
           .toIso8601String()
           .replaceAll(':', '-')
           .substring(0, 19);
+
+      // Në web nuk ka sistem skedarësh: shkarko direkt nga shfletuesi.
+      if (kIsWeb) {
+        await downloadTextFile(
+          fileName: 'mathlingo_data_$dateStr.json',
+          content: jsonString,
+          mimeType: 'application/json',
+        );
+        return;
+      }
+
+      // Shkruaj në direktorinë e temp-it
+      final tmpDir = await getTemporaryDirectory();
       final file = File('${tmpDir.path}/mathlingo_data_$dateStr.json');
       await file.writeAsString(jsonString, encoding: utf8);
 

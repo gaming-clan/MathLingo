@@ -55,3 +55,4 @@ supabase/.branches/
 .env
 scripts/firebase-migration/export/
 scripts/firebase-migration/node_modules/
+deploy/
