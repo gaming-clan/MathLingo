@@ -268,17 +268,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle: _version.isEmpty ? '...' : _version,
                     showChevron: false,
                   ),
-                  const Divider(
-                    height: 1,
-                    indent: 56,
-                    color: CosmicColors.outlineVariant,
-                  ),
-                  _SettingsTile(
-                    icon: Icons.mail_outline,
-                    title: 'Kontakt',
-                    subtitle: 'support@mathlingo.app',
-                    showChevron: false,
-                  ),
                 ],
               ),
             ),

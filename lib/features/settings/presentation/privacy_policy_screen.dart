@@ -115,11 +115,6 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       'kohë. Asnjë e dhënë nuk ndahet me palë të treta pa '
                       'pëlqimin tuaj eksplicit.',
                 ),
-                const _PolicyBlock(
-                  heading: 'Kontakti',
-                  body: 'Për çdo pyetje lidhur me privatësinë:\n'
-                      'support@mathlingo.app',
-                ),
               ],
             ),
           );
